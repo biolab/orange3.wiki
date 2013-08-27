@@ -23,6 +23,11 @@ Clone orange repository, install python dependencies, build native modules
   python setup.py develop
 ```
 
+If you want to play around with sql data, you also need to install psycopg2
+```
+  pip install psycopg2
+```
+
 Run Orange Canvas
 ```
   python -m Orange.canvas
