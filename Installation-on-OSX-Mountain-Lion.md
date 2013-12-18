@@ -2,7 +2,8 @@ Orange 3 is currently in development, so we do not provide binary packages.
 
 Here is what you need to do on a fresh install of OSX Mountain Lion to get a working Orange Canvas:
 
-**Install XCode** from the AppStore (needed because it includes compilers). When it is installed, open it, go to Preferences > Downloads and **install Command Line Tools**.
+**Install XCode** from the AppStore (needed because it includes compilers).
+**Install XCode Command Line Tools** (open XCode Preferences > Downloads).
 
 Install homebrew package manager by executing:
 ```
