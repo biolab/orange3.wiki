@@ -26,13 +26,12 @@ source orange3env/bin/activate
 
 Install PyQt4:
 
-Download [sip](http://www.riverbankcomputing.com/software/sip/download) and [PyQt4](http://www.riverbankcomputing.com/software/pyqt/download) source. Unpack and install each with:
+Download [sip](http://www.riverbankcomputing.com/software/sip/download) and [PyQt4](http://www.riverbankcomputing.com/software/pyqt/download) source. Unpack and install each with (and make sure you run these commands while your virtual environment is activated!):
 ```
 python configure.py
 make -j4
 make install
 ```
-Make sure you run these commands while your virtual environment is activated.
 
 Clone orange repository and open it:
 ```
