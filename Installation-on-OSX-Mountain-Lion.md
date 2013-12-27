@@ -20,7 +20,7 @@ brew install python3 gfortran qt suite-sparse swig
 Install and activate virtual environment:
 ```
 pip3 install virtualenv
-virtualenv -p python3 --distribute orange3env
+virtualenv -p python3 orange3env
 source orange3env/bin/activate
 ```
 
