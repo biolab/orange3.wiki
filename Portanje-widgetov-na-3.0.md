@@ -1,5 +1,6 @@
-## Data
+Widgete bi ob portanju morda tudi nekoliko poenostavili. Tule je seznam pripomb. Večina je površinskih in ne zadevajo funkcionalnosti, tako da se lahko o njih odločimo tudi po portanju, ne da bi zaradi tega metali delo stran.
 
+## Data
 
 ### Že v 3.0 in OK
 
@@ -134,7 +135,7 @@ Ostalo ostane
 Pa scikit-learn ima klasifikator, ki to podpira?
 
 
-## Logistic regression
+### Logistic regression
 
 Ukinemo trenutni način izbire atributov in imamo namesto tega izbiro regularizacije.
 
@@ -264,3 +265,32 @@ Isto kot ROC
 ### Calibration plot
 
 Isto kot ROC + nastaviti privzeto velikost
+
+
+## Visualize
+
+Tule bo najbrž potrebno začeti precej od začetka, tudi zato, da odstranimo vso kodo, ki je v Orangeu samo zaradi Gregorjevega doktorata in kodo, ki je tam zato, ker je ExampleTable ni bil implementiran z numpyjem. Anže je sicer že sportal toliko, da mu delajo paralelne koordinate. 
+
+### Distributions
+
+Blaž, ukinemo General graph settings? Kdor hoče dodati kakšne napise, bo to tako ali tako naredil v kakšnem drugem programu?
+
+Podobno: v Show probabilities ukinem "Axis title"?
+
+### Scatter plot
+
+Od General Graph Settings ohranimo samo Show probabilities?
+
+### Linear projection, Radviz, Polyviz, Survey plot, Sieve multigram
+
+Ukinemo vse puščice in Show all; namesto tega imamo premikanje atributov med listboxi. Druga možnost je, da imamo samo en listbox in izbiramo atribute, ki naj se prikažejo. V obeh primerih je potrebno uvesti iskalnik atributov (v prvem primerju je nad Hidden attributes; nad Shown ni potreben, saj je tam manj atributov).
+
+Ukine se Use antialiasing; ta naj bo vedno vključen.
+
+### Parallel coordinates
+
+To dela Anže.
+
+### Correspondence analysis, Multi Correspondence Analysis, Mosaic Display
+
+Lepo bi bilo, če bi se dalo skompresirati opcije tako, da bi prišli na eno stran. Vendar je to samo stvar GUIja, ne funkcionalnosti, tako da lahko to delam(o) tudi potem, ko so že sportani.
