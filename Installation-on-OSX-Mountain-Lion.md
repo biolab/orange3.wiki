@@ -8,7 +8,7 @@ Here is what you need to do on a fresh install of OSX Mountain Lion to get a wor
 
 Install homebrew package manager by executing:
 ```
-ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
+ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
 ```
 
 Enable science packages and install dependencies:
