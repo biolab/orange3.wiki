@@ -26,13 +26,11 @@ Manjka še nekaj funkcij, ki jih še ni v Orange 3
 
 ### Merge Data
 
-Ga res potrebujemo? Zdaj ali ga damo na spisek za kasneje?
-
+Ga potrebujejo predvsem biologi. Lahko ga damo na spisek kasneje in portamo takrat, ko portamo tudi bio zadeve.
 
 ### Multi-key Merge Data
 
-Ga res potrebujemo? Zdaj ali ga damo na spisek za kasneje?
-
+Ni na prioriteti, lahko portamo kasneje.
 
 ### Rank
 
@@ -81,8 +79,7 @@ Ukinemo možnost shranjevanje konfiguracij, to je Custom 1, Custom 2, Custom 3 n
 
 ### Preprocess
 
-To smo začeli delati in Aleš je porabil kar nekaj časa, da ga je izdelal. Pa je potem res zaživel? Blaž?
-
+Tole bi bilo dobro prenesti in ga oživeti (v smislu kasnejšega dodajanja drugih filtrov). Je potreben widget, brez njega je prečno preverjanje s predprocesiranjem en sam overfitting.
 
 ### Continuize
 
@@ -96,7 +93,7 @@ Ta ni preprost, vendar mislim, da je OK in ga portamo takega, kot je.
 
 ### Outliers
 
-Tega nisem pa nikoli uporabil. Blaž?
+Tole je lušten in uporaben widget, a dela samo za unsupervised. Bi bilo potrebno najprej ustrezno in dodatno podpreti v kodi, potem šele v widgetu, in razširiti za supervised case. Skratka, odložimo za kasneje.
 
 
 ### Feature Constructor
@@ -118,11 +115,12 @@ Na tem je pridno delal Aleš in najbrž bi ga portali takega, kot je.
 
 Nisem čisto prepričan. Morda sodi v kakšen tab "Development". ;)
 
+Predlagam, da portamo (Blaž). Precej uporabno za advanced userje. 
+
 
 ### Image Viewer
 
-Ne poznam.
-
+Portamo, nujno, gre za zelo uporaben widget.
 
 ## Classification
 
