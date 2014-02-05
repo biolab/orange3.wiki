@@ -4,8 +4,6 @@ Here is what you need to do on a fresh install of OSX Mountain Lion to get a wor
 
 **Install XCode** from the AppStore (needed because it includes compilers).
 
-**Install XCode Command Line Tools** (open XCode Preferences > Downloads).
-
 Install homebrew package manager by executing:
 ```
 ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
