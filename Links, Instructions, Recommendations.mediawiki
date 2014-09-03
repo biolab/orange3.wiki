@@ -20,5 +20,3 @@
 ** [[Multilingual Orange]]
 ** [[On the use of information(), warning() in error() (in Slovene)]]
 ** [[Moving from CVS to SVN (yay!)]]
-
-* [[Orange 1.0]]
