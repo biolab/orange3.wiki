@@ -1,0 +1,30 @@
+Orange's base widgets are stored in subdirectories of orange/OrangeWidgets; each subdirectory corresponding to a widget category of the same name.
+
+Additional categories (add-ons, see [http://www.ailab.si/wiki/index.php?title=Orange_Add-Ons structure of add-ons]) can be placed anywhere else in the file system. The default (preferred) place for add-ons is orange/add-ons. For convenience, the directory name can differ from the add-on name. Locations of these add-ons are stored in <code>orngEnviron.addOnsDirSys</code> system-wide (and <code>orngEnviron.addOnsDirUser</code> for user-specific add-ons), formated like this:
+
+ Text mining       c:\python25\lib\site-packages\textmining
+ Genomics          c:\python25\lib\site-packages\genomics
+ XPERO             c:\Desktop\XPERO project
+
+The delimiter between the category name and the directory name is a tab, not a space, to avoid problems with spaces in category or directory names.
+
+Installation of a new add-on goes as follows. Files should be copied - manually or with an automated installer - to a certain directory. Then it should execute a python code like this one:
+
+ import orngAddOns, os
+ orngAddOns.registerAddOn("Genomics", os.getcwd())
+
+This function adds the line to the text file and triggers the rebuild of the add-ons registry. The second argument can also be a file; in that case, the directory in which the file resides will be used. The function has an additional, third argument which is True by default; when False, it removes the add-on. 
+
+The simplest installation would thus look like this: the user has to unzip an archive anywhere on her disk and then run a script called _setup.py (the name is arbitrary, of course) containing the above code.
+
+ import orngEnviron, sys
+ orngEnviron.registerAddOn("Genomics", __file__, len(sys.argv) < 2 or sys.argv[1] != "uninstall")
+
+Calling "_setup.py uninstall" uninstalls the category.
+
+An add-on can obviously also be installed or uninstalled manually, by adding or removing a line to add-on.txt and reloading the orngEnviron module.
+
+=== Widget icons ===
+
+Icons for these widgets don't have to be copied to the main directory with widget icons (OrangeWidgets/icons) but can simply exist 
+in the icons subdirectory inside the directory with widgets. Therefore, if you wish to have widgets for the new add-on placed in c:\genomics then have the icons for these widgets inside c:\genomics\widgets\icons.
