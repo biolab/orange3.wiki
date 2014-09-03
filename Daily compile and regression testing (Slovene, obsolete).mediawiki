@@ -1,0 +1,46 @@
+<RESTRICT groups="Houston"></RESTRICT>
+
+== Spletni nadzor in pregled dnevnega prevajanja, regresijskih testov in iskanja hroscev v widgetih ==
+Rabimo  spletni interface, ki naj se nahaja na Orange-ovi strani. Omogoca naj:
+* zasciten dostop z geslom,
+* pregled dnevnega prevajanja, 
+* prozenje prevajanja snapshotov in tudi glavne verzije,
+* pregled nad rezultati regresijskih testov
+** potrjevanje spremenjenega rezultata regresijskega testa (novi izhod je posledica spremembe v kodi, in ne napaka, kar obicajno zelimo "uloviti")
+* pregled nad rezultati avtomaticnega testiranja widgetov
+
+=== Dnevno prevajanje ===
+Se vrsi s skriptami, ki so na SVN [http://www.ailab.si/svn/orange/trunk/install-scripts orange/trunk/install-scripts] (tu je vecina skript za win, za ostale platforme glej poddir. mac, vmware). Prevajanje se izvaja v navideznem racunalniku (vmware na C7). Trenutno se prevaja za Windows in Mac OS X, potrebno je dodati se prevajanje na Linuxu.
+
+Izpisi, ki nastanejo pri prevajanju in pakiranju se avtomaticno kopirajo na estelle, in so dosegljivi na [http://www.ailab.si/orange/download/buildLogs www.ailab.si/orange/download/buildLogs]. Datoteke naj imajo koncnico ".log". Direktorij buildLogs vsebuje poddirektorije winxp, osx, itd., kamor se kopirajo logi, ki nastajajo na posameznih platformah.
+
+Datotek z logi je lahko poljubno mnogo in so poljubno poimenovane. Velja pa dogovor, da naj prva vrstica v vsaki datoteki log vsebuje kratek opis, ki se izpise (ob vsakem imenu datoteke) v spletni [http://asterix.fri.uni-lj.si/orangecp nadzorni plosci]. Del opisa je lahko (ni pa nujno) tudi podatek o (ne)uspehu. Za to je odgovorna skripta, ki generira posamezno datoteko, n.pr. prve vrstice datotek:
+* buildLogs/winxp/win-snapshot-core-compile-2.5.log: "success: Orange core (snapshot)"
+* buildLogs/winxp/win-snapshot-addOn-text-compileAndPack-py2.5.log: "failed: Packaging of add-on for Text Mining (snapshot)"
+
+Prozenje prevajanja se izvaja preko [http://asterix.fri.uni-lj.si/orangecp nadzorne plosce] ali preko skript vmware-dailyRun-*.sh uporabnika ailabc@C7 (skripte so tudi v [http://www.ailab.si/svn/orange/trunk/install-scripts/vmware orange/trunk/install-scripts/vmware]).
+
+Prevajamo za:
+* python 2.5 (2.3 in 2.4 ne vec)
+* Windows, Mac, Linux (se trenutno ne izvaja)
+* Qt 2.3 in Qt 4
+* dnevni snapshoti in "uradne" verzije
+
+=== Regresijski testi modulov ===
+* Naj se izvajajo dnevno.
+* Na vseh treh platformah (Windows, Linux, Mac).
+
+Navodila za regresijske teste so [http://www.ailab.si/orange/regression-tests.htm tu]. Skripte so dosegljive na SVN [http://www.ailab.si/svn/orange/trunk/testing/regressionTests orange/trunk/testing/regressionTests]. Regresijske teste izvajata skripti [http://www.ailab.si/svn/orange/trunk/testing/regressionTests/xtest.py xtest.py] in [http://www.ailab.si/svn/orange/trunk/testing/regressionTests/xtest1.py xtest1.py]. Njih pa kliceta skripti [http://www.ailab.si/svn/orange/trunk/install-scripts/callRegression.btm callRegression.btm] in [http://www.ailab.si/svn/orange/trunk/install-scripts/regressionTests.btm regressionTests.btm], v [http://www.ailab.si/svn/orange/trunk/install-scripts]. Vse te skripte je potrebno tako spremeniti, da bodo uporabljale SVN (trenutno so pisane za CVS). 
+
+Za regresijsko testiranje uporabljamo kar skripte iz dokumenatacije Orange [http://www.ailab.si/svn/orange/trunk/orange/doc orange/trunk/orange/doc], na naslovu [http://www.ailab.si/svn/orange/trunk/testing/regressionTests orange/trunk/testing/regressionTests] se nahajajo le rezultati (izpisi) testnih skript. V primeru "pravilne" spremembe izpisa (zaradi popravljenega racunanja, izpisa, itd) je potrebno to spremenjeno obliko commitati na SVN zato, da se ob naslednjem testiranju ne pojavlja vec. Prav to naj omogoca spletni vmesnik.
+
+Del tega testiranja je tudi instalacija Orange (vrstica 7 v regressionTests.btm: "orange-snap.exe /S"), ki se tako posredno tudi testira. Zato bi bilo dobro, da se testiranje na Windowsih izvaja v nekem navideznem racunalniku. 
+
+=== Avtomaticno testiranje widgetov ===
+Izvaja naj se na vseh treh platformah.
+
+Navodila so tukaj [[Avtomatsko iskanje hroščev v widgetih]]. Skripte se nahajajo na SVN [http://www.ailab.si/svn/orange/trunk/testing/widgetDebugging orange/trunk/testing/widgetDebugging]. Zacetna skripta je: [http://www.ailab.si/svn/orange/trunk/testing/widgetDebugging/updateStart.bat updateStart.bat], ki nato izvede [http://www.ailab.si/svn/orange/trunk/testing/widgetDebugging/debugWidgets.py debugWidgets.py].
+
+=== Uporabniška imena in gesla virtualk ===
+* Ubuntu Server - pakiranje add-onov: '''orange:orange''', omogoča sudo
+* Debian 5, Debian 5 64-bit - pakiranje v .deb pakete: '''root:rncjhie!123'''
