@@ -1,0 +1,203 @@
+== Schema ==
+
+[[OrangeXSchema|Separate page for OrangeX schema]].
+
+== Ideas ==
+
+=== Graphical interface ===
+
+* Icons are of different size. Default sizes are widget-specific. Widgets like Evaluate are bigger, classifiers are smaller. File and data widgets are bigger.
+** That makes animations a lot harder to do nicely and complicate code^2. 
+** Also, we are using resizing effects all around and different sizes could look like our animations got stuck. It is not good to use the same "technique" for different types of information we are conveying to user: currently we are using sizes to tell user that this widget is "engaged" and something will happen if she clicks it. Mixing this with "importance" of widgets will make things confusing. Then it is better to rethink colors or maybe even shapes. (Also we can think about different types of arrows on lines. Or even different alpha - more important widgets are less transparent.)
+** Or we could change "engaged" effect to something else, like bouncing an icon a bit left and right when user hovers it. But I do not like such effect (head hurts). I like "growing" more (it is constructive).
+* Widgets are linked with arrows, circles around widgets are colored. Color is widget-type specific.
+** That about color was also my idea, but then there are problems with widgets which can be categorized into multiple types. Which color should they have? And especially: I would like to get rid of categories (just position them somewhere in a 2D plane, layout by similarity with other widgets).
+* Icons are scalable and drawn in vector graphics.
+** Sadly, there is no good cross-browser way for that (SVG would be, but support is still so-so). We have to do workarounds (like have starting and ending image sizes prerendered and tell browser to interpolate in-between).
+* Besides widgeting the framework allows also the construction of applications (e.g., windows of several widgets already opened). E.g., something like dictyExpress, but constructed in an easy way, not neccessary through a web interface but manually using the framework. This is actually very important, due to demand for specialized applications.
+
+[[Image:Nlb-widgets.jpg]]
+
+=== Reporting ===
+
+* Reporting like in Orange Canvas. Can email its contents. Users can edit it and add text, images. 
+
+=== Other platforms ===
+
+* works on iPad or similar, can check the status of execution there (log in and log out)
+
+=== Versioning ===
+
+All changes are stored and versioned:
+* undo for all changes
+* collaboration on canvas (Users can share can share canvas and chat on it. Chat widget? From Collaborate group. Chat widget can email its contents)
+* replaying canvas building
+* learning from user interaction with canvas, what is problematic and what works
+
+== Documentation ==
+
+Documentation on installation and running is available [http://x.biolab.si/doc/orangex/ here].
+
+== Other ==
+
+=== Configure PyCharm ===
+
+* add interpreter from your virtualenv (env_orangex/bin/python) and use it for this project
+* set Django project root to orangex/orangex inside Django Support section of preferences
+
+== Running Tests ==
+
+<pre>
+./manage.py test
+</pre>
+
+== Debian Installation ==
+
+=== RabbitMQ ===
+
+'''RabbitMQ at least version 2.7 is required.'''
+
+Created orangex user and deleted quest user:
+
+<pre>
+rabbitmqctl add_user orangex <password>
+rabbitmqctl set_permissions orangex ".*" ".*" ".*"
+rabbitmqctl set_user_tags orangex administrator
+rabbitmqctl delete_user guest
+</pre>
+
+Added iptables rule to <code>/etc/network/iptables.up.rules</code>:
+
+<pre>
+-A INPUT -i eth0 -p tcp -m tcp --dport 4369 ! --source 193.2.72.32/27 -j REJECT --reject-with tcp-reset
+-A INPUT -i eth0 -p tcp -m tcp --dport 5672 ! --source 193.2.72.32/27 -j REJECT --reject-with tcp-reset
+</pre>
+
+=== MongoDB ===
+
+In <code>/etc/mongodb.conf</code> set <code>dbpath</code> to:
+
+<pre>
+dbpath=/srv/mongodb
+bind_ip = 0.0.0.0
+port = 27017
+nohttpinterface = true
+</pre>
+
+and moved existing files accordingly. Added iptables rule to <code>/etc/network/iptables.up.rules</code>:
+
+<pre>
+-A INPUT -i eth0 -p tcp -m tcp --dport 27017 ! --source 193.2.72.32/27 -j REJECT --reject-with tcp-reset
+</pre>
+
+=== PostgreSQL ===
+
+In <code>/etc/postgresql/9.1/main/postgresql.conf</code> changed:
+
+<pre>
+data_directory = '/srv/postgresql/9.1/main'
+listen_addresses = '*'
+port = 5432
+</pre>
+
+and moved existing files accordingly. In <code>/etc/postgresql/9.1/main/pg_hba.conf</code> allowed remote connections:
+
+<pre>
+host    all             all             127.0.0.1/8             md5
+host    all             all             193.2.72.32/27          md5
+</pre>
+
+Added iptables rule to <code>/etc/network/iptables.up.rules</code>:
+
+<pre>
+-A INPUT -i eth0 -p tcp -m tcp --dport 5432 ! --source 193.2.72.32/27 -j REJECT --reject-with tcp-reset
+</pre>
+
+=== OrangeX source ===
+
+OrangeX source is cloned at <code>/srv/orangex/</code>.
+
+== Deploying Production Instance ==
+
+Users and groups creation:
+
+<pre>
+adduser --system --group --home /srv/orangex/orangex --no-create-home orangex-fcgi
+adduser --system --group --home /nonexistent --no-create-home orangex-worker
+addgroup --system orangex
+adduser orangex-fcgi orangex
+adduser orangex-worker orangex
+</pre>
+
+Database creation:
+
+<pre>
+createuser -PE -DRS -U postgres orangex
+createdb -U postgres -O orangex orangex
+</pre>
+
+So that tests can create a test database:
+
+<pre>
+psql -U postgres
+> ALTER USER orangex CREATEDB;
+</pre>
+
+(If you ever need to drop the database, you can do that with <code>dropdb -U postgres orangex</code>.)
+
+Passwords and other sensitive configuration is stored in <code>/srv/orangex/orangex/secrets.py</code>. It should be readable only by OrangeX daemons:
+
+<pre>
+chown :orangex /srv/orangex/orangex/secrets.py
+chmod 640 /srv/orangex/orangex/secrets.py
+rm -f /srv/orangex/orangex/secrets.pyc
+</pre>
+
+Logs:
+
+<pre>
+mkdir /var/log/orangex
+chown :orangex /var/log/orangex
+chmod 775 /var/log/orangex
+</pre>
+
+Initialization:
+
+<pre>
+./manage.py collectstatic --settings=settings_production --link
+./manage.py syncdb --settings=settings_production
+./manage.py migrate --settings=settings_production
+./manage.py importdatasets --settings=settings_production
+</pre>
+
+== Running Production Instance ==
+
+Starting:
+
+<pre>
+/etc/init.d/orangex-worker start ; /etc/init.d/orangex-monitor start ; /etc/init.d/orangex-fcgi start
+</pre>
+
+Stopping:
+
+<pre>
+/etc/init.d/orangex-worker stop ; /etc/init.d/orangex-monitor stop ; /etc/init.d/orangex-fcgi stop
+</pre>
+
+Restarting:
+
+<pre>
+/etc/init.d/orangex-worker restart ; /etc/init.d/orangex-monitor restart ; /etc/init.d/orangex-fcgi restart
+</pre>
+
+== Monitoring ==
+
+* [http://x.biolab.si/admin/djcelery/workerstate/ Workers]
+* [http://x.biolab.si/admin/djcelery/taskstate/ Tasks]
+* [http://x.biolab.si/sentry/ Canvas]
+
+== Links ==
+
+=== Data visualization ===
+
+[http://www.simile-widgets.org/ SIMILE Widgets]
