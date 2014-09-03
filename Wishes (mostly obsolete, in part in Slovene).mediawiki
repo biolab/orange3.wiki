@@ -1,0 +1,74 @@
+== General ==
+
+* Interface to access [http://archive.ics.uci.edu/ml/ UCI ML repository] (N=211). In script. In a structured way (say, there is a table of all data sets with their characteristics, and I can done request to download one of them). Similar for [http://mldata.org/ mldata.org] (N=821). Have this as widget. Figure out smart way of filtering and sorting. Perhaps allow to define collections. Check also data files on [http://www.sgi.com/tech/mlc/db/ SGI].
+* When Orange opens, the page should look different (not empty). Something like [http://www.mozilla.org/en-US/firefox/6.0/whatsnew/ Firefox's page], but with less information and list of recently saved projects (+ a check box "Don't show this page at start up"). A short video with a demo on how to use Orange should be included, plus a small list of pre-loaded example projects.
+* [[Graph drawing widget and library | Network drawing widget and library]]
+* [[Evaluation of classifiers/regressors]]
+* [[Visulization of SVM, probabilistic classifiers]]
+* Classification algorithms for sparse data sets, see posting on [http://www.ailab.si/orange/forum/viewtopic.php?p=911#911 forum], start with NBC and SVM (SVM implementation that we are using should already deal with sparse data, NBC implementation should follow that from [http://en.wikipedia.org/wiki/Naive_Bayesian_classifier text mining]).
+* [http://pixie.princeton.edu/pixie/ bioPIXIE]-like gene networks and interface (Uros: Za kvasovko vsaj v SGD nisem nasel ustreznih stvari - imajo le metabolizem. Sprasujem se, ce bi se dalo generirati nabor genov v interakciji na osnovi povezav v [http://www.thebiogrid.org/index.php BioGrid-u] - nekaj podobnega pocne algoritem [http://pixie.princeton.edu/pixie/ bioPixie] - ce bi uposteval tudi anotacije genov, ki so v prvem, drugem... kolenu v interakciji in se omejil na GO terme, ki so povezani s celicnim signaliziranjem).
+* Attribute scoring from Hall M: [http://www.ailab.si/wiki/upload/2/2f/2000-Hall-Correlation_based_FS-ICML.pdf Correlation-based Feature Selection for Discrete and Numeric Class Machine Learning], ICML 2000.
+* Update library of example data sets. Include all data sets from [http://www.cs.waikato.ac.nz/ml/weka/index_datasets.html Weka], microarray data sets (Minca), and all interesting [http://www.ics.uci.edu/~mlearn/MLRepository.html UCI ML Repostitory data sets] that are still not in the library. Make sure all data sets load into Orange and have an accompanied description file.
+* k-means, write it in C++, then (if necessary) a module, and change a widget. It has to be iterative, that is, you can stop the procedure any time or monitor its progress. see very nice demo for [http://www.know-center.tugraz.at/forschung/wissenserschliessung/downloads_demos/fuzzy_k_means_and_k_means_clustering_demo k-means and fuzzy k-means].
+* [http://citeseer.ist.psu.edu/cohen95fast.html RIPPER], [http://citeseer.ist.psu.edu/198445.html SLIPPER] rule induction (C++, python module, widget, visualization widget)
+* Implement [http://bioinformatics.oxfordjournals.org/cgi/content/abstract/17/suppl_1/S22 Fast optimal leaf ordering for hierarchical clustering] for dendrogram visualization (enable the use at the script level as well)
+* Implement MART (or at least check it out)
+* [[Nova spletna stran Orange-a]]
+
+== Small projects ==
+
+# Make distribution widget work for classless domains
+# Extend the heat map widget so that it can (better) deal with color schemes (and remembers them - settings)
+# Extend dendrogram widget so that it displays a heat map (similar like in gene expression studies)
+# Widget for biclustering
+# Hiearchical Clustering, dendrogram 
+#* find out if there is any literature on soring the branches of the dendrogram so that leafs that are shown close to each other tend to be most similar as well
+#* here is a simple idea: start at the node that has four leafs, order the leafs so that the two inner ones are most similar
+#* here is a more complicated idea
+#** let fitness function be the average distance across random k-leaf neighborhood (k equals to square root of number of leafs)
+#** use genetic algorithm to find the placement of leafs that minimizes the fitness function
+# Distance Map
+#* make option that requests for square grid work (once selected, just the first of the width sliders work, the other one is dimmed)
+#* implement an ordering function that orders the items so that the most similar are together:
+#** simple: place the most distant items at two ends of the list, now in term take the items and place them next to the most similar item (thus populating the list inward)
+#** one can also use the output of an optimized dengram to obtain a nice picture (make sure that the channels support this: probably the order of widgets that can already work is: data->delta->dendrogram->delta->distance map)
+# Shranjevanje zadnjega polozaja in velikosti widgetov. Obicajno se widgeti vedno pojavijo na sredini ekrana. zelo enostavno bi bilo spremeniti, da se njihov polozaj in velikost avtomatsko shrani med settinge in obnovi pri kreiranju widgeta. Mislim da bi bilo to precej user-friendly. Gregor.
+# Trees should use subsetting (not binarization), which should be fast! (check JMP, this one does it nicely). Check it out on titanic, trees should be much smaller.
+# Snapshot gallery (use andrej bratko's software)
+
+== Bioinformatics ==
+
+* [[Orange Bioinformatics Open Tasks]]
+
+== Spisek prikladnih projektov za študente ==
+
+* Vizualizacija dreves (glej [http://www.ailab.si/blaz/diplomske/2001-Barlow-Comparison%20of%20Tree%20Visualizations-IEEE%20Sym%20on%20Info%20Vis.pdf članek])
+
+* Odkrivanje genskih relacij na podlagi linearnih korelacij med njihovimi izrazi; ta naloga je bolj raziskovalne narave
+
+* [[Visulization of SVM, probabilistic classifiers]]; te naloge bi se bilo najboljše lotiti tako, da je vizualizacija prej narejena s pomočjo MatplotLiba ali podobnega orodja in šele nato v widgetu
+
+* Vizualizacija grafov ([[Graph drawing widget and library]])
+** preučiti, kaj imajo Network X, Podpečanova koda in Pajek
+** premisliti, kakšne so naše potrebe
+** implementirati optimizacijo v Cju
+** izdelati modul (skripni del) in widget
+
+* Report za Orange Canvas
+** definirati strukturo, v kateri widgeti vračajo poročila
+** implementirati shranjevanje v poročilo
+** implementirati brskalnik za poročila
+
+* Povezati Orange z [https://boinc.berkeley.edu/ BOINCom]
+** Ima Python podporo: https://boinc.berkeley.edu/trac/wiki/PyMw
+** Vir: http://stackoverflow.com/questions/5023088/python-orange-distributed-computing
+** Potem bi lahko imeli tudi kaksen BOINC projekt (Orange@Home, Dicty@Home)
+
+* Port Orangea na Google App Engine
+** Vir: http://stackoverflow.com/questions/6902359/cant-import-library-to-project
+** Problem: GAP ne podpira native kodo, vse mora biti pure Python
+
+* MPI podpora v Orange
+** Obstaja [http://mpi4py.scipy.org/ mpi4py]
+** Tako bi se lahko sporocila posiljala med widgeti, ki bi lahko delovali neodvisno
+** Bi tako naredili tudi precno preverjanje in druge racunsko intenzivne widgete?
