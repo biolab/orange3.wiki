@@ -1,0 +1,52 @@
+The structure of an Orange add-on must follow this schema:
+
+<pre>
+AAA
+ |- doc
+ |  |- modules
+ |  |  `- ...
+ |  |- widgets
+ |  |  `- ...
+ |  |- COPYING (optional, if it exists, it is used instead of Orange COPYING file)
+ |  |- LICENCES (optional, if it exists is used instead of Orange LICENCES file)
+ |  `- style.css
+ |- widgets
+ |  |- ...
+ |  `- prototypes
+ |     `- ...
+ |- source
+ |  |- ...
+ |  `- Makefile (which puts result of "make" in source directory into ../)
+ |- ...
+ |- addon.xml
+ |- setup.py
+ `- post_install_script.py (optional, deprecated, do not rely on it)
+</pre>
+
+There are two main locations where add-ons are typically installed:
+* orange/add-ons (e.g., orange/add-ons/AAA for the example above) in case of a system-wide installation and
+* directory named add-ons in the user-specific Orange settings directory (this is where Orange Canvas installs add-ons from repositories).
+
+You should not rely on those locations and use orngEnviron module instead.
+
+Orange indexes add-ons in those two directories automatically. Possible add-ons in other directories have to be registered, i.e. listed in a special add-ons.txt file. (Again, there are two of those; one system-wide and the other user-specific. They reside in the same two locations as the add-ons directories.) Details on how to register add-ons, which are located outside orange/add-ons, are [[Installation of add-ons|here]].
+
+Registered add-ons do not need the addon.xml file, which is convenient for development, but automatic indexing requires it. For an example, see [http://www.ailab.si/svn/orange/trunk/add-ons/Bioinformatics/addon.xml the one from our Bioinformatics add-on]. Do not forget to choose a unique GUID! If you do not like to mess with the XML yourself, there's a nice GUI wizard to assist you. Just run addOnPack.py (it resides in the orange directory) and follow the instructions.
+
+At the end, this wizard will also optionally prepare the add-on for upload into the repository. (Our repository doesn't support automated uploads yet.) You can do this yourself too: the add-on files are simply zipped and the extension of the ZIP file must be .oao, not .zip.
+
+Source Makefile and setup.py works together. Makefile uses data in setup.py for dependencies and such and (hopefully) automatically does "the right thing". Because of that setup.py has to define some functions and some magic (those functions use a subset of setup.py declarations of a module). So the best is to use both Makefile and setup.by from existing Add-ons as templates.
+
+When packaging into package management systems (Fink, Debian...) widgets subdirectory gets packaged into one package (GUI package) and file in the add-on root + compiled files gets packaged into the other package (Python module package). Because of that files in the root directory cannot be dependent upon files in widgets directory (GUI is an addition to a Python module of an add-on).
+
+Directory with documentation could also be moved into some other location when packaging (and split up for each package) so do not rely on its position nor structure either.
+
+We are trying to move from post_install_script.py to global (update) manager of datasets and such so that there would be no need for such scripts.
+
+Note that Orange Canvas only unpacks the add-on in the user-specific add-ons directory and does not run any post-installation scripts. All potential binaries (compiled libraries) have to be packed for all supported architectures and Python versions alongside other files. The appropriate location for binaries of a particular architecture is a directory, named with output of this expression:
+<pre>"lib-%s" % "-".join(( sys.platform, "x86" if (platform.machine()=="") else platform.machine(), ".".join(map(str, sys.version_info[:2])) ))</pre>
+Some examples:
+* <tt>lib-linux2-x86_64-2.6</tt>: Ubuntu 9.10 64-bit, Python from official Ubuntu repository
+* <tt>lib-win32-x86-2.6</tt>: Windows XP/Vista/7 32-bit or 64-bit Windows with 32-bit Python
+* <tt>lib-win32-AMD64-2.6</tt> 64-bit Windows with 64-bit Python installation (currently not supported by Orange installation)
+* <tt>lib-darwin-i386-2.5</tt> Mac OS X 10 with Python 2.5
