@@ -1,0 +1,17 @@
+Seznam tipičnih napak, ki jih je treba preveriti, ko testiraš (ali, še boljše, že ko pišeš) widgete:
+
+* Ko widget, ki daje Classified Examples in Examples dobi podatke brez razreda: pošlje None na Classifier Examples?
+* Kaj se zgodi, če widget odpreš, še preden dobi podatke?
+* Kaj se zgodi, če klikaš po widgetu brez podatkov?
+* Kaj se zgodi, če widgetu brez podatkov nastaviš neke neumnosti in mu nato daš podatke?
+* Widget tolerira atribut, ki ima na vseh primerih isto vrednost?
+* Kaj pa atribut, ki ima samo eno deklarirano vrednost?
+* In atribut, ki nima nobene vrednosti in je vedno nedefiniran?
+* Imajo LineEditi za zvezne vrednosti validatorje?
+* Kdaj se stanje LineEdita sinhronizira z widgetovimi atributi?
+
+== Stvari, ki delajo probleme drugje, recimo na Macu ==
+
+* Ne uporabljaj QFileDialog direktno, temveč samo kot, recimo, QFileDialog.getSaveFileName. Če uporabiš QFileDialog, pokaže Windowsko okno namesto native
+
+* Uporabljaj simbolicne konstante, ne intov, kot recimo 0 v sep.setSizePolicy(QSizePolicy(QSizePolicy.Expanding, 0))
