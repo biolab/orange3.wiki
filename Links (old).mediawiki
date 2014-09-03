@@ -1,0 +1,29 @@
+=== Presentations (by us and others) ===
+
+* Mitchell Smith, Matt Drew: [http://conferences.oreillynet.com/cs/os2006/view/e_sess/8816 Data Mining Using Orange and Python], O'Reilley Open Source Convention, 26.06.2006.
+* Demsar: [http://www.ailab.si/bioinfo2005/prispevki/demsar.pdf Orange: sodobno orodje za analizo genetskih podatkov], [http://www.ailab.si/bioinfo2005 BIOINFO], Ljubljana, 2.12.2005.
+* Zupan, Curk, Juvan: [http://www.eu-summer-school.org/04_archiv2005/index.php European Networking Summer School, Genomics and Bioinformatics: Exploiting Microarrays in Plant Physiology], Ljubljana, 22-31.8.2005. [[http://www.ailab.si/wiki/upload/d/de/2005-ENSS-Plant_genomics_book.pdf Book]].
+* Zupan, Demsar, Leban, Curk: Hands-on Orange, [http://www.ktschool.org/ ACAI-05 Advanced Course on Knowledge Discovery], J. Stefan Institute, Ljubljana, 27.6.-5.7.2005. [[http://www.ailab.si/wiki/upload/2/27/2005-ACAI-SEKT.pdf ACAI Booklet]].
+
+=== Similar tools ===
+
+* [http://elefant.developer.nicta.com.au/ Elefant]
+* [http://www.fml.tuebingen.mpg.de/raetsch/suppl/shogun Shogun - A Large Scale Machine Learning Toolbox]
+* [http://www.cogitoinc.com/product.html Cogito Knowledge Center], relationship graphs, graph discovery, graph query language.
+** [http://www.ailab.si/wiki/upload/f/ff/2006-Celko-Discovering_relationships-DrDobbs.pdf Discovering relationships in context], Dr Dobbs's Journal, Aug 2006.
+** [http://www.ailab.si/wiki/upload/2/23/Cogito-Relationship_Analytics.pdf Relationship Analytics], Cogito White Paper.
+** [http://www.ailab.si/wiki/upload/0/0d/Cogito-Hypothesis_generation.pdf Hypothesis Generation], Cogito White Paper.
+** [http://www.ailab.si/wiki/upload/1/1a/Cogito-Intelligence_and_public_safety.pdf Use of Cogito in Intelligence and Public Safety], Cogito White Paper.
+
+* [http://forrest.psych.unc.edu/research/ Vista], the visual statistics system
+* [http://www.visualthesaurus.com/ Thinkmap Visual Thesaurus], vizualizacija lokalnih točk v semantnični mreži
+* [http://www.partek.com/ Partek], turning data into discovery, statistical analysis and interactive data visualization
+
+* [http://rapid-i.com/ Yale], Yet Another Learning Environment, zadnja verzija ima nekaj odličnih vizualizacij
+* [https://lineal.developer.nicta.com.au/support/workshops/slidesNIPS05/ NIPS 2005 Delavnica na temo orodij za strojno učenje]
+* [http://tools.google.com/gapminder/ GapMinder, interesting dynamic visualization based on GIS data], see also related [http://video.google.com/videoplay?docid=2670820702819322251 talk]
+* [http://www.jmp.com/ JMP Statistical Discovery Software] from SAS, looks really nice, boiled-down variant SAS Enterprise Miner (has also a nice tool for interactive construction of regression trees). Try also prediction profiler!
+* [http://www.miner3d.com/ Miner3D], visual analytics
+* [http://www.tableausoftware.com/ Tableau], fast analytics + visualization for every one, see also [http://www.perceptualedge.com/blog/?p=283 a blog]
+* [http://scikit-learn.sourceforge.net/stable/ scikit.learn], a Python module integrating classic machine learning algorithms in the tightly-knit world of scientific Python packages (numpy, scipy, matplotlib)
+* [http://www.revolutionanalytics.com/ Revolution Analytics]
