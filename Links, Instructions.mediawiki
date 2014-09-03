@@ -14,10 +14,8 @@
 ** [[Making screenshots]]
 * Installation and testing
 ** [[Orange Add-Ons]]
-** [[Daily compile and regression testing]]
-** [[Packing for Linux]]
+** [[Daily compile and regression testing (Slovene, obsolete)]]
 * Other
-** [[VMWare]]
 ** [[CMS|CMS & Blog]]
 ** [[Multilingual Orange]]
 ** [[Files with data]]
