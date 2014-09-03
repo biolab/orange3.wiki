@@ -18,9 +18,7 @@
 * Other
 ** [[CMS|CMS & Blog]]
 ** [[Multilingual Orange]]
-** [[Files with data]]
-** [[Porting from numeric to numpy (obviously obsolete)]]
-** [[On the use of information(), warning() in error()]]
+** [[On the use of information(), warning() in error() (in Slovene)]]
 ** [[Moving from CVS to SVN (yay!)]]
 
 * [[Orange 1.0]]
