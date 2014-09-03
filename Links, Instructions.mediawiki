@@ -1,0 +1,31 @@
+* [http://www.ailab.si/controlPanel Orange control panel]
+* Checklists
+** [[Checklist for writing Orange scripting modules]]
+* Python coding:
+** [[Twelve commandments for Beautiful Python code]]
+** [http://www.python.org/dev/peps/pep-0008/ Style Guide for Python Code]
+** [http://www.python.org/dev/peps/pep-0257/ Docstring Conventions]
+** [http://www.ailab.si/orange/regression-tests.htm Uporaba regresijskih testov skript iz dokumentacije]
+* Widgets
+** [[Widget debugging]]
+** [[Nekaj pasti pri programiranju widgetov (in Slovene)]]
+** [[Installation of add-ons]]
+* Documentation
+** [[Documenting widgets]]
+** [[Screenshots]]
+** [[Screencasts]]
+* Installation and testing
+** [[Installation and update on Xgrid]]
+** [[Orange Add-Ons]]
+** [[Daily compile and regression testing]]
+** [[Packing for Linux]]
+* Other
+** [[VMWare]]
+** [[CMS|CMS & Blog]]
+** [[Multilingual Orange]]
+** [[Files with data]]
+** [[Porting from numeric to numpy (obviously obsolete)]]
+** [[On the use of information(), warning() in error()]]
+** [[Moving from CVS to SVN (yay!)]]
+
+* [[Orange 1.0]]
