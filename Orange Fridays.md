@@ -4,4 +4,4 @@
 * Anže: Orange -> orange?
 * Lan: #2 & #9
 * Marko: #7 
-* Janez: 
+* Janez: reviewing tickets on trac (this has to be done in group, need input from many others)
