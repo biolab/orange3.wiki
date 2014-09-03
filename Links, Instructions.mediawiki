@@ -11,10 +11,8 @@
 ** [[Nekaj pasti pri programiranju widgetov (in Slovene)]]
 ** [[Installation of add-ons]]
 * Documentation
-** [[Screenshots]]
-** [[Screencasts]]
+** [[Making screenshots]]
 * Installation and testing
-** [[Installation and update on Xgrid]]
 ** [[Orange Add-Ons]]
 ** [[Daily compile and regression testing]]
 ** [[Packing for Linux]]
