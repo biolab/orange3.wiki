@@ -19,4 +19,5 @@
 ** [[CMS|CMS & Blog]]
 ** [[Multilingual Orange]]
 ** [[On the use of information(), warning() in error() (in Slovene)]]
+** [[http://mikehadlow.blogspot.com/2014/03/how-to-add-images-to-github-wiki.html How to add images (and files) to Github wiki]]
 ** [[Moving from CVS to SVN (yay!)]]
