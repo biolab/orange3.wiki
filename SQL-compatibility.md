@@ -1,6 +1,6 @@
 ### Data
 - [x] Data Info
-- [ ] X Data Sampler - ker manjka subset sqltable z indeksi
+- [ ] X Data Sampler
 - [x] Select Attr
 - [x] Select Data
 - [x] Data Table
@@ -10,7 +10,12 @@
 - [ ] X Impute
 - [ ] X Edit Domain
 - [x] Python Script
-
+- [ ] ? Image Viewer (untested)
+- [ ] E Continuize
+- [x] Discretize
+- [ ] X Feature Constructor
+- [ ] X Purge Domain
+- [x] Save
 
 ### Visualize
 
