@@ -1,7 +1,8 @@
 * Aleš
 
+    * #76
     * automated building of Orange for Os X (#39)
-    * zaradi AXLEa bi bilo zelo prikladno, če bi se lotil owheatmap...
+    * for AXLE, it would be very welcome if you could take care of owheatmap...
 
 * Anže
 
