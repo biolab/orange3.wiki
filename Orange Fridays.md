@@ -22,7 +22,7 @@
 * Janez
 
     * review tickets on trac (this has to be done in group, need input from many others)
-    * spacing between Orange.gui elements (see, e.g. Data Sampler widget)
+    * <s>spacing between Orange.gui elements (see, e.g. Data Sampler widget)</s>
 
 * Lan
 
