@@ -1,9 +1,9 @@
 ### Data
-- [x] Data Info
+- [x] Data Info [**O(n)**]
 - [ ] X Data Sampler
-- [x] Select Attr
-- [x] Select Data
-- [x] Data Table
+- [x] Select Attr [O(1)]
+- [x] Select Data [O(1)]
+- [x] Data Table [**O(n)**]
 - [ ] X Rank
 - [ ] X Merge Data
 - [ ] X Concatenate
@@ -12,7 +12,7 @@
 - [x] Python Script
 - [ ] ? Image Viewer (untested)
 - [ ] E Continuize
-- [x] Discretize
+- [x] Discretize [O(1)]
 - [ ] X Feature Constructor
 - [ ] X Purge Domain
 - [x] Save
