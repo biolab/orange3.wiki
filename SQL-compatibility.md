@@ -1,8 +1,9 @@
 ### Data
+- [x] SQL Table [**O(n)** for varchar columns], missing type-hints
 - [x] Data Info [**O(n)**]
 - [ ] X Data Sampler
-- [x] Select Attr [O(1)]
-- [x] Select Data [O(1)]
+- [x] Select Columns [O(1)]
+- [x] Select Rows [**O(n)** to check output size?]
 - [x] Data Table [**O(n)**]
 - [ ] X Rank
 - [ ] X Merge Data
@@ -12,20 +13,20 @@
 - [x] Python Script
 - [ ] ? Image Viewer (untested)
 - [ ] E Continuize
-- [x] Discretize [O(1)]
+- [x] Discretize [O(n)]
 - [ ] X Feature Constructor
 - [ ] X Purge Domain
-- [x] Save
+- [x] Save [O(n)]
 
 ### Visualize
 
-- [x] Box plot
-- [x] Distributions
-- [x] Heat map
+- [x] Box plot [O(n)]
+- [x] Distributions [O(n)]
+- [x] Heat map [O(n)]
 - [ ] X Parallel Coordinates
-- [ ] E Mosaic
-- [x] Scatter plot (error when connected, then works; send selection does not work)
-- [ ] E Sieve Diagram
+- [x] Mosaic [O(n)], error on cont. data (fix discretization)
+- [x] Scatter plot [O(n)], error when connected, then works; send selection does not work
+- [x] Sieve Diagram [O(n)], error on cont. (fix discretization)
 
 
 ***
