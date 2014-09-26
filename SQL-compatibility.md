@@ -25,7 +25,7 @@
 - [x] Heat map [O(n)]
 - [ ] X Parallel Coordinates
 - [x] Mosaic [O(n)], error on cont. data (fix discretization)
-- [x] Scatter plot [O(n)], error when connected, then works; send selection does not work
+- [x] Scatter plot [O(n)], send selection does not work
 - [x] Sieve Diagram [O(n)], error on cont. (fix discretization)
 
 
