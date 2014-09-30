@@ -1,5 +1,5 @@
 ### Data
-- [x] SQL Table [**O(n)** for varchar columns], missing type-hints
+- [x] SQL Table [O(1)], missing type-hints
 - [x] Data Info [**O(n)**]
 - [ ] X Data Sampler
 - [x] Select Columns [O(1)]
