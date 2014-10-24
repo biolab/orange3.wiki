@@ -37,9 +37,9 @@ cd orange3
 
 Install python modules:
 ```
-pip3 install numpy
-pip3 install -r requirements.txt
-pip3 install -r requirements-gui.txt
+pip install numpy
+pip install -r requirements.txt
+pip install -r requirements-gui.txt
 ```
 
 Build Orange:
