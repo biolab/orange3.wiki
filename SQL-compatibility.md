@@ -1,9 +1,9 @@
 ### Data
 - [x] SQL Table [O(1)], missing type-hints
-- [x] Data Info [**O(n)**]
+- [x] Data Info [O(1)]
 - [ ] X Data Sampler
 - [x] Select Columns [O(1)]
-- [x] Select Rows [**O(n)** to check output size?]
+- [x] Select Rows [O(1)]
 - [x] Data Table [**O(n)**]
 - [ ] X Rank
 - [ ] X Merge Data
@@ -23,10 +23,10 @@
 - [x] Box plot [O(n)]
 - [x] Distributions [O(n)]
 - [x] Heat map [O(n)]
-- [ ] X Parallel Coordinates
-- [x] Mosaic [O(n)], error on cont. data (fix discretization)
+- [x] Parallel Coordinates
+- [x] Mosaic [O(n)]
 - [x] Scatter plot [O(n)], send selection does not work
-- [x] Sieve Diagram [O(n)], error on cont. (fix discretization)
+- [x] Sieve Diagram [O(n)]
 
 
 ***
