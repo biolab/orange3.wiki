@@ -1,8 +1,12 @@
-Orange 3 is currently in development, so we do not provide binary packages.
+Orange 3 is still in development, but we already provide binary packages.
 
-Here is what you need to do on a fresh install of OSX Yosemite to get a working Orange Canvas:
+Bundle
+======
+Use the Download latest bundle link on http://orange.biolab.si/orange3/
 
-Install homebrew package manager by executing (it will ask you to install xcode Command Line Tools):
+From Source
+===========
+Install homebrew package manager by executing (it will ask you to install XCode Command Line Tools):
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
