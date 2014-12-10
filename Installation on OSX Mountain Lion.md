@@ -1,7 +1,9 @@
-Orange 3 is currently in development, so we do not provide binary packages.
+Use Prebuilt Bundle
+===================
+Use the Download latest bundle link on http://orange.biolab.si/orange3/
 
-Here is what you need to do on a fresh install of OSX Mountain Lion to get a working Orange Canvas:
-
+Build From Source
+=================
 **Install XCode** from the AppStore (needed because it includes compilers).
 
 Install homebrew package manager by executing:
