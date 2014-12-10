@@ -1,1 +1,0 @@
-(This page was not ported from the old, AILab Wiki. For historical note, we moved to SVN in March 2008. Long live CVS!)
