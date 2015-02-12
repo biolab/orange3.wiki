@@ -8,6 +8,8 @@ Welcome to the orange3 wiki!
 
 [Installation on OSX Yosemite](https://github.com/biolab/orange3/wiki/Installation-on-OSX-Yosemite)
 
+[Installation on openSUSE 13.2](https://github.com/biolab/orange3/wiki/Installation-on-openSUSE-13.2)
+
 ***
 
 [Installation of PostgreSQL extensions](https://github.com/biolab/orange3/wiki/Installation-of-PostgreSQL-extensions)
