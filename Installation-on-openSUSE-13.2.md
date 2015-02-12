@@ -28,3 +28,13 @@ Now you can import Orange from python environment.
   python
   >>> import Orange
 ```
+
+To get a working Orange canvas, you need to install GUI dependencies.
+```
+  sudo zypper install python3-qt4-devel
+```
+
+Run Orange Canvas
+```
+  python -m Orange.canvas
+```
