@@ -4,8 +4,8 @@ Here is what you need to do on a fresh install on Ubuntu 13.04 to get a working 
 
 Install dependencies:
 ```
-  sudo apt-get install git python-virtualenv
-  sudo apt-get install python3-numpy python3-scipy
+  sudo apt-get install git python-virtualenv python-pip
+  sudo apt-get install python3-dev python3-numpy python3-scipy
   sudo apt-get install python3-pyqt4 python-qt4-dev python3-sip-dev libqt4-dev
 ```
 
