@@ -5,3 +5,4 @@ The components of Orange intended for work with SQL data require the following e
 To install, unpack and run:  
 `make install`  
 `psql dbname -c "CREATE EXTENSION binning"`
+* blocksample - https://github.com/2ndQuadrant/blocksample
