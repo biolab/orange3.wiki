@@ -20,6 +20,7 @@ Clone orange repository, install python dependencies, build native modules
   git clone https://github.com/biolab/orange3
   cd orange3
   pip install -r requirements.txt
+  pip install -r requirements-gui.txt
   python setup.py develop
 ```
 
