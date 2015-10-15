@@ -20,14 +20,16 @@
 
 ### Visualize
 
-- [x] Box plot [O(n)]
-- [x] Distributions [O(n)]
-- [x] Heat map [O(n)]
+- [x] Box plot [O(1)]
+- [x] Distributions [O(1)], binning **O(n)**
+- [ ] Scatter Map [O(1)] -> STOPPED WORKING!
+- [ ] X Heat Map -> SQL compatibility planned
+- [x] Linear Projection [**O(n)**] -> works by downloading data; sampling planned
+- [x] Sieve Diagram [O(1)]
+- [x] Mosaic Display [O(1)]
+- [x] Scatter plot [**O(n)**] -> works by downloading data; sampling planned
+- [ ] X Venn Diagram -> does not work with SQL (yet)
 - [x] Parallel Coordinates
-- [x] Mosaic [O(n)]
-- [x] Scatter plot [O(n)], send selection does not work
-- [x] Sieve Diagram [O(n)]
-
 
 ***
 
