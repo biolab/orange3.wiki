@@ -24,12 +24,12 @@
 - [x] Distributions [O(1)], binning **O(n)**
 - [x] Scatter Map [O(1)]
 - [ ] X Heat Map -> SQL compatibility planned
-- [x] Linear Projection [**O(n)**] -> works by downloading data; sampling planned
+- [ ] Linear Projection [**O(n)**] -> works by downloading data; sampling planned
 - [x] Sieve Diagram [O(1)]
 - [x] Mosaic Display [O(1)]
-- [x] Scatter plot [**O(n)**] -> works by downloading data; sampling planned
+- [ ] Scatter plot [**O(n)**] -> works by downloading data; sampling planned
 - [ ] X Venn Diagram -> does not work with SQL (yet)
-- [x] Parallel Coordinates
+- [x] Parallel Coordinates, Anze can you test this?
 
 ***
 
