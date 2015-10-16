@@ -3,17 +3,17 @@
 - [x] Data Info [O(1)]
 - [ ] X Data Sampler
 - [x] Select Columns [O(1)]
-- [x] Select Rows [O(1)]
-- [x] Data Table [**O(n)**]
+- [x] Select Rows [O(1)], **FIX**: Purging
+- [x] Data Table [O(1)], **LIMITED** to 2**32 - 1 rows
 - [ ] X Rank
 - [ ] X Merge Data
 - [ ] X Concatenate
 - [ ] X Impute
-- [ ] X Edit Domain
+- [ ] X Edit Domain, works on small through automatic DL/conversion
 - [x] Python Script
 - [ ] ? Image Viewer (untested)
-- [ ] E Continuize
-- [x] Discretize [O(n)]
+- [ ] Continuize, works on small through automatic DL/conversion
+- [x] Discretize [O(n)], **IMPROVEMENT**: could check if large data and sample automatically
 - [ ] X Feature Constructor
 - [ ] X Purge Domain
 - [x] Save [O(n)]
