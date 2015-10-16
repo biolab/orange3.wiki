@@ -1,5 +1,5 @@
 ### Data
-- [x] SQL Table [O(1)], missing type-hints
+- [x] SQL Table [O(1)]
 - [x] Data Info [O(1)]
 - [ ] X Data Sampler
 - [x] Select Columns [O(1)]
@@ -22,7 +22,7 @@
 
 - [x] Box plot [O(1)]
 - [x] Distributions [O(1)], binning **O(n)**
-- [ ] Scatter Map [O(1)] -> STOPPED WORKING!
+- [x] Scatter Map [O(1)]
 - [ ] X Heat Map -> SQL compatibility planned
 - [x] Linear Projection [**O(n)**] -> works by downloading data; sampling planned
 - [x] Sieve Diagram [O(1)]
