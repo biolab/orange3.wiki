@@ -76,6 +76,7 @@ is now changed to
 
 ```python
 class FooWidget(OWWidget):
+    name = "Foo"
     #: Do not want the default layout with the main area.
     want_main_area = False
     def __init__(self):
@@ -102,6 +103,7 @@ using the `Orange.widget.setttings.Setting` 'descriptor'
 ```python
 from Orange.widgets.settings import Setting
 class FooWidget(OWWidget):
+    name = "Foo"
     #: Initialize bar and mark it as a persistent setting (i.e. it will be restored
     #: from a previous session or a saved workflow)
     bar = Setting(2)
@@ -115,7 +117,6 @@ class FooWidget(OWWidget):
 In Orange2
 ```python
 class FooWidget(OWWidget):
-    name = "Foo"
     contextHandlers = {"": DomainContextHandler("", ["bar"])}
     ...
     def set_foo(self, foo):
