@@ -95,3 +95,4 @@ Changes:
           super().__init__()
           # note that there is no self.loadSettings() or equivalent the `bar` member was
           # already restored and is ready for use.
+  ```
