@@ -1,3 +1,17 @@
+##### Package/Module reorganization
+The import names for OWWidget and supporting GUI building library were reorganized
+
+* `Orange.OrangeWidgets.OWWidget` -> `Orange.widgets.widget`
+* `Orange.OrangeWidgets.OWBaseWidget` -> `Orange.widgets.widget`
+  (The OWBaseWidget and OWWidget are merged into a single class)
+* `Orange.OrangeWidgets.OWGUI` -> `Orange.widgets.gui`
+* `Orange.OrangeWidgets.OWContexts` -> `Orange.widgets.settings`
+* `Orange.OrangeWidgets.OWColorPalette` -> `Orange.widgets.utils.colorpalette`
+
+* There is no longer any `Orange.OrangeWidgets.OWGraph` we are using pyqtgraph for all ploting
+
+
+
 ##### Defining widget meta description
 
 The widget meta data descriptions (name, desciption, icon, ...) are moved into the OWWidget's class namespace.
