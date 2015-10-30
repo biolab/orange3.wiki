@@ -4,13 +4,12 @@ The import names for OWWidget and supporting GUI building library were reorganiz
 * `Orange.OrangeWidgets.OWWidget` -> `Orange.widgets.widget`
 * `Orange.OrangeWidgets.OWBaseWidget` -> `Orange.widgets.widget`
   (The OWBaseWidget and OWWidget are merged into a single class)
-* `Orange.OrangeWidgets.OWGUI` -> `Orange.widgets.gui`
-* `Orange.OrangeWidgets.OWContexts` -> `Orange.widgets.settings`
+* `Orange.OrangeWidgets.OWGUI` -> `Orange.widgets.gui` (the contents and interface remain compatible;)
 * `Orange.OrangeWidgets.OWColorPalette` -> `Orange.widgets.utils.colorpalette`
+* `Orange.OrangeWidgets.OWContexts` -> `Orange.widgets.settings`
+  The context handlers have seen substantial changes.
 
 * There is no longer any `Orange.OrangeWidgets.OWGraph` we are using pyqtgraph for all ploting
-
-
 
 ##### Defining widget meta description
 
@@ -111,3 +110,39 @@ class FooWidget(OWWidget):
         # note that there is no self.loadSettings() or equivalent the `bar` member was
         # already restored and is ready for use.
 ```
+
+##### Context dependent settings
+In Orange2
+```python
+class FooWidget(OWWidget):
+    name = "Foo"
+    contextHandlers = {"": DomainContextHandler("", ["bar"])}
+    ...
+    def set_foo(self, foo):
+        self.closeContext("")
+        ...
+        self.openContext("", foo)
+```
+in Orange3:
+
+```python
+from Orange.widgets.settings import Setting, ContextSetting, DomainContextHandler
+class FooWidget(OWWidget):
+    name = "Foo"
+    # note: the Domain context handler no longer takes a list of member
+    # names as a parameter. Context dependent members are defined by
+    # `ContextSetting` 'descriptor'
+    settingsHandler = DomainContextHandler()
+    # Initialize bar and mark it as a context dependent setting 
+    bar = ContextSetting(2)
+    # Regular non context dependent setting.
+    regular_setting = Setting(42)
+
+   ...
+    def set_foo(self, foo):
+        self.closeContext()
+        ...
+        self.openContext(foo)
+```
+Specifying multiple context handlers is no longer possible, therefore
+the close/openContext no longer take the contextName as the first parameter.
