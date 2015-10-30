@@ -86,7 +86,7 @@ Changes:
   using the `Orange.widget.setttings.Setting` 'descriptor'
 
   ```python
-  from Orange.widgets.settings Setting
+  from Orange.widgets.settings import Setting
   class FooWidget(OWWidget):
       #: Initialize bar and mark it as a persistent setting (i.e. it will be restored
       #: from a previous session or a saved workflow)
