@@ -68,3 +68,30 @@ Changes:
       def __init__(self):
           super().__init__()
   ```
+
+* How settings are defined has changed. In Orange2 the settings (widget members) were specified
+  by a class variable `settingsList` containing a list of member names to store. 
+
+  ```python
+  class FooWidget(OWWidget):
+      settingsList = ["bar"]
+      def __init__(self, *args, *kwargs)
+           OWWidget.__init__(self, *args, **kwargs)
+           # initialize the 'members' to the defaults
+           self.bar = 2
+           # load/restore the saved state; bar member would be modified here
+           self.loadSettings()
+  ```
+  In Orange3 the same is accomplished by defining/initializing the settings in the class namespace
+  using the `Orange.widget.setttings.Setting` 'descriptor'
+
+  ```python
+  from Orange.widgets.settings Setting
+  class FooWidget(OWWidget):
+      #: Initialize bar and mark it as a persistent setting (i.e. it will be restored
+      #: from a previous session or a saved workflow)
+      bar = Setting(2)
+      def __init__(self):
+          super().__init__()
+          # note that there is no self.loadSettings() or equivalent the `bar` member was
+          # already restored and is ready for use.
