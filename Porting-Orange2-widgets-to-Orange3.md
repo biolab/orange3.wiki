@@ -36,23 +36,23 @@ In Orange 3 this is changed to
 
 ```python
 class OWAwesome(OWWidget):
-    #: Widget's descriptive name
+    # Widget's descriptive name
     name = "Widget"
-    #: A short widget description
+    # A short widget description
     description = "An awesome widget"
-    #: An icon resource file path for this widget
-    #: (a path relative to the module where this widget is defined)
+    # An icon resource file path for this widget
+    # (a path relative to the module where this widget is defined)
     icon = "icons/someicon.svg"
-    #: Priority within a category
+    # Priority within a category
     priority = 0
 
-    #: A list of input definitions (here an input named "Bar" taking a
-    #: value of type `object`, and specifying that a method "set_foo" is
-    #: the one to receive the input)
+    # A list of input definitions (here an input named "Bar" taking a
+    # value of type `object`, and specifying that a method "set_foo" is
+    # the one to receive the input)
     inputs = [("Foo", object, "set_foo")]
 
-    #: A list of output definitions (here on output named "Bar"
-    #: of type object)
+    # A list of output definitions (here on output named "Bar"
+    # of type object)
     outputs = [("Bar", object)]
 
     ...
@@ -77,7 +77,7 @@ is now changed to
 ```python
 class FooWidget(OWWidget):
     name = "Foo"
-    #: Do not want the default layout with the main area.
+    # Do not want the default layout with the main area.
     want_main_area = False
     def __init__(self):
         super().__init__()
@@ -104,8 +104,8 @@ using the `Orange.widget.setttings.Setting` 'descriptor'
 from Orange.widgets.settings import Setting
 class FooWidget(OWWidget):
     name = "Foo"
-    #: Initialize bar and mark it as a persistent setting (i.e. it will be restored
-    #: from a previous session or a saved workflow)
+    # Initialize bar and mark it as a persistent setting (i.e. it will be restored
+    # from a previous session or a saved workflow)
     bar = Setting(2)
     def __init__(self):
         super().__init__()
