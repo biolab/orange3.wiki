@@ -147,3 +147,9 @@ class FooWidget(OWWidget):
 ```
 Specifying multiple context handlers is no longer possible, therefore
 the close/openContext no longer take the contextName as the first parameter.
+
+##### Add-on package metadata (setup.py)
+
+For add-ons to be displayed in Orange3's Add-on Manager dialog they must include a
+"orange3 add-on" keyword in their package metadata (i.e. the keywords parameter
+of the setup function). See [orange3-example-addon's setup.py](https://github.com/biolab/orange3-example-addon/blob/master/setup.py)
