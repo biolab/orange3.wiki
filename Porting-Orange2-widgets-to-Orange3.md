@@ -98,7 +98,7 @@ class FooWidget(OWWidget):
          self.loadSettings()
 ```
 In Orange3 the same is accomplished by defining/initializing the settings in the class namespace
-using the `Orange.widget.setttings.Setting` 'descriptor'
+using the `Orange.widget.settings.Setting` 'descriptor'
 
 ```python
 from Orange.widgets.settings import Setting
