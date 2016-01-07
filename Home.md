@@ -10,6 +10,8 @@ Welcome to the orange3 wiki!
 
 [Installation on openSUSE 13.2](https://github.com/biolab/orange3/wiki/Installation-on-openSUSE-13.2)
 
+[Installation on Fedora 23](https://github.com/biolab/orange3/wiki/Installation-on-fedora-23)
+
 ***
 
 [Installation of PostgreSQL extensions](https://github.com/biolab/orange3/wiki/Installation-of-PostgreSQL-extensions)
