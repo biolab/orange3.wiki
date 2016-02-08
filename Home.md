@@ -1,5 +1,7 @@
 Welcome to the orange3 wiki!
 
+### Apply to [Google Summer of Code 2016](https://github.com/biolab/orange3/wiki/GSoC-2016) ?
+
 ## Installation Guides
 
 [Installation on Ubuntu 13.04](https://github.com/biolab/orange3/wiki/Installation-on-Ubuntu-13.04)
