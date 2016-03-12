@@ -26,7 +26,7 @@ Clone orange repository, install python dependencies, build native modules
 
 If you want to play around with sql data, you also need to install psycopg2
 ```
-  sudo apt-get install python3-psycopg2
+  sudo dnf install python3-psycopg2
 ```
 
 Run Orange Canvas
