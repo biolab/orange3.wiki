@@ -19,14 +19,21 @@ This commit is then tagged with version 3.3.2.
 ```
 git tag 3.3.2
 ```
-Followed by a version bump commit that changes version to 3.3.3 and sets ISRELEASED to False.
+Next is a version bump commit that changes version to 3.3.3 and sets ISRELEASED to False.
 
 Both commits are manually pushed to master.
+```
+git push upstream master
+git push upstream --tags
+```
 
 All that remains is to move the stable branch to the just released version by executing
 ```
 git checkout stable
 git merge 3.3.2
-````
+```
 
 Stable branch is also pushed manually to github.
+```
+git push upstream stable
+```
