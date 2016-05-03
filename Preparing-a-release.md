@@ -43,8 +43,7 @@ git commit -m "Bump version to 3.3.3-dev"
 
 Push changes to master.
 ```
-git push upstream master
-git push upstream --tags
+git push upstream master --tags
 ```
 
 After a sucessful push, update stable branch to the new-released version.
