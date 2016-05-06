@@ -14,8 +14,8 @@ git log stable..master --first-parent
 ```
 Collect the lists of enhancements and fixes (and docs and anything else?)
 ```
-git log stable..master --first-parent | grep "\[ENH]"
-git log stable..master --first-parent | grep "\[FIX]"
+git log stable..master --first-parent | grep -E "\[ENH\]"
+git log stable..master --first-parent | grep -E "\[(FIX|BUG)\]"
 ```
 
 Manually incorporate these lists into CHANGELOG.md.
