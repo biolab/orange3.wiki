@@ -14,7 +14,7 @@ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/
 Enable science packages and install dependencies:
 ```
 brew tap homebrew/science
-brew install python3 gcc qt suite-sparse swig
+brew install python3 qt
 ```
 
 Install and activate virtual environment:
