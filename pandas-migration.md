@@ -19,7 +19,7 @@ This page aims to be the progress monitor and later API migration instructions f
 
 | `Orange` functionality | Equivalent `pandas` or extension functionality | Notes |
 |-----------------------------------|------------------------------------------------|-------|
-| Instance and RowInstance |  | pandas has Series, not rows |
+| Instance (and subclasses) |  | pandas has Series, not rows |
 | weighed instances |  |  |
 | domains |  |  |
 | meta attributes (and x-y-metas separation) |  |  |
@@ -34,3 +34,7 @@ This page aims to be the progress monitor and later API migration instructions f
 | sparsity |  |  |
 | statistics |  |  |
 | contingency matrices |  |  |
+| domain conversion |  |  |
+| filters |  |  |
+| I/O (supported file formats) |  |  |
+| Value/Variable |  |  |
