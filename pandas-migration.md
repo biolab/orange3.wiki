@@ -2,7 +2,7 @@ Orange.data.Table -> pandas.DataFrame migration
 -----------------------------------------------
 _Part of Google Summer of Code 2016, referent: [@sstanovnik](https://github.com/sstanovnik>)._
 
-This page aims to be the progress monitor and later API migration instructions for the pandas migration. See [sstanovnik/orange3:koalas](https://github.com/sstanovnik/orange3/tree/koalas) for the development branch. 
+This page aims to be the progress monitor and later API migration instructions for the pandas migration. See [sstanovnik/orange3:koalas](https://github.com/sstanovnik/orange3/tree/koalas) for the development branch. See [the issue](https://github.com/biolab/orange3/pull/1347) for code comments. 
 
 ### Goals
  - Compatibility with existing API, deprecation notices where needed. 
