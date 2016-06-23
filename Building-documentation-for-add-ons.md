@@ -33,6 +33,7 @@
         `'html-index = orangecontrib.name_of_project.widgets:WIDGET_HELP_PATH',),`<br><br>
 7. `python setup.py develop`<br><br>
 8. `cd doc`<br>
-   `make html`<br>
    `make htmlhelp`<br><br>
 9. Test whether F1 works on your local build and if it does, push to Github.
+
+Widget matches documentation file comparing widget name (not file name) and documentation title (not file name). Widget name and title must be the same.
