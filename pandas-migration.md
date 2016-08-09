@@ -101,9 +101,17 @@ The MRO of the new classes is `Orange` first, `pandas` second. This means you ca
 ### From `pd.DataFrame` to `Table`
 Generally, `Table(df)` works via `Table.from_dataframe`. This infers the domain, but you can pass one to skip that. 
 
-### Where has the `Value` gone? Also `Instance`. And `.columns`
+### Where has the `Value` gone? Also `Instance`. And `.columns`.
 Unneeded. `Value` was a remnant of C, `Instance` (`RowInstance` in particular) now has an analog in `SeriesBase`. `.columns` is not needed because pandas kind of already supports that with attribute access.
 
+### SQL things
+This is the ugliest part of the entire project. I haven't refactored much except what was urgently needed, because there is no future with this approach, which falls apart when you poke it in the wrong way. `len(SqlTable)` now returns the number of downloaded and stored rows, not the length of the database. This was needed because the data is now stored in `pandas` and its internals require `len` to be sensible. We have `approx_len` and `exact_len` for database lengths. 
+
+### A lot less `cython`
+A lot of cython code was removed and replaced with pandas. This includes contingencies, value counts, distributions and statistics. 
+
+### IO now uses pandas
+Should be faster. Also used for Excel files. A slightly different approach is used to try to infere the Orange header: first, the first 3 rows are read, then the rest. Check out `CsvReader` in `data/io.py` if you want to know more. 
 
 ## What to look for when fixing bugs
 lalal
@@ -111,8 +119,22 @@ when tests fail when run as a group, not by itself, it's an indexing issue (see 
 
 
 ## List of API breakages and incompatibilities
-This is nearly exhaustive. 
+In rough order of prominence, descending.
 
+ - Indexing. Use `.loc`, `.iloc` and similar, see [the dev note](#indexing) for more.
+ - `Table`s now hold actual values instead of integer/float descriptors. 
+ - `Variable.to_val` converts from a descriptor to a value used in X/Y/metas. 
+ - X/Y/metas aren't settable any more, are computed properties. 
+ - Iterating doesn't work the way you'd expect, see [the dev note](#iterating)
+ - No more `.W`, always `.weights`. 
+ - No implicit boolean value for the table.
+ - Were in-place, are not any more: `Table.append`, `Table.shuffle`, `Corpus.extend_corpus`.
+ - "Deleting" rows works by selecting an opposite subset, not by `del t[i]`. 
+ - Inserting and extending does not exist any more, as the row order is not important - use `.append`.
+ - Due to the use of `Categorical`s, discrete variables are much more constrained. 
+ - No more `Filter`s, `Instance`s (except in `sql/compat`, ugly) and `Value`s.
+ - `SeriesBase` has `.X`, not `.x` like `RowInstance` had previously. 
+ - `len(SqlTable)` now returns the number of downloaded and stored rows, not the length of the database. 
 
 ## Future TODOs
 lala
