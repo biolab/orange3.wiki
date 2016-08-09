@@ -18,13 +18,16 @@ When this project is "complete", the work will not be over. What follows is a ge
 
 ## Porting existing code & general guide
 ### Indexing
-Indexing as it was pre-pandas doesn't exist any more. It is replaced by pure pandas indexing. Read up on it [here](http://pandas.pydata.org/pandas-docs/stable/indexing.html), especially the different behaviours and selectors (like `.ix`) and the notion of integer position and the index. In short, `t.iloc[i]` gets the ith row of the table, whereas `t.loc[i]` returns the row where the index value (in pandas not necessarily an integer) is i. With unique indexing in Orange (explained later), the latter almost never works. 
+Indexing as it was pre-pandas doesn't exist any more. It is replaced by pure pandas indexing. Read up on it [here](http://pandas.pydata.org/pandas-docs/stable/indexing.html), especially the different behaviours and selectors (like `.ix`) and the notion of integer position and the index. In short, `t.iloc[i]` gets the ith row of the table, whereas `t.loc[i]` returns the row where the index value (in pandas not necessarily an integer) is i. With unique indexing in Orange (explained later), the latter almost never works. Boolean indexing works with either `loc`, `iloc` or just `t[...]`.
 
 The default `getitem` (and `setitem`) work on columns. `t[0]` does not return the first row of the table, but the column with the name `0`. See [iterating](#iterating) for an elaboration on this.  
 
 The implementation before pandas had a notion of a unique index (think `_init_ids`). The pandas implementation formalizes that further and sets the pandas index (think `.loc`) to be globally unique. This is done transparently, no modification needed, and works with subsets and such. If tests fail when run in a group, but not by themselves, it's almost always an indexing issue, as that is an omnipresent global state. 
 
-Boolean indexing works with either `loc`, `iloc` or hust `t[...]`. 
+The return type depends on the selector. Selecting a single row with `t.iloc[0]` yields a `Series`. Selecting a single row with `t.iloc[[0]]` or multiple with `t.iloc[list_of_positions]` yields a `Table`. This distinction is largely inconsequential---read the [series section](#tableseries)---but is important to keep it in mind.
+
+### Columns as properties
+For columns with valid python names, attribute indexing works. Example: for a column named `sex`, `t.sex` works and is equal to `t["sex"]` and `t[t.domain["sex"]]`. However for a column named `column with space`, there is no attribute, not even with spaces transformed to underscores. 
 
 ### Copies and views (indexing cont'd)
 While Tables should be immutable, sometimes one would like to change a value (or a subset of them). Setting the top-left-most element can be done in two ways: `t.iloc[0, 0]` or `t.loc[t.index[0], t.columns[0]]`, or with the explicit index and column if available. This can NOT be done with `t.iloc[0]["col1"]` or `t.iloc[0].loc["col1"]` or `t.iloc[0].iloc[0]` or similar as, in pandas, that most likely creates a copy of the object (but [not always](http://pandas.pydata.org/pandas-docs/stable/indexing.html#returning-a-view-versus-a-copy)).
@@ -33,20 +36,39 @@ While Tables should be immutable, sometimes one would like to change a value (or
 A `pd.DataFrame` has [no implicit boolean value](http://pandas.pydata.org/pandas-docs/stable/gotchas.html#using-if-truth-statements-with-pandas). Do not write `if data` or `if not data`, instead use `if data is not None` or `if data.isnull().any().any()` or similar. Most widgets have this error. 
 
 ### Iterating
+Iterating through a `pd.DataFrame` gives column names, not rows, consistent with t[...] selection. However, `len(table)` gives the number of rows in the table. Blame pandas. To iterate over rows, use `t.iterrows()` which yields tuples of `(row_index, row_series)`. See [iterrows](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iterrows.html), [itertuples](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.itertuples.html) and [iteritems](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iteritems.html) for alternatives. 
 
 ### Domain and columns
+The domain hasn't changed much. What has changed is that `Variable` now extends `str`, which allows Variables to be used in table column names and for indexing with `col = t[variable]`. Column names are pure strings by default, but can be Variables--this is discouraged, because strings work just as well if not better. 
 
 ### TableSeries
+In pandas, `Series` objects are one-dimensional (where `DataFrame` is 2D and `Panel` is 3D). They can be either rows or columns and behave the same. They're almost exactly like the previous `RowInstance` and provide `.X`, `.Y`, `.metas` and `.weights` for compatibility. The domain is transparently passed to the series when selected from a Table. 
 
 ### Class structure
+The `data` class structure has changed significantly. See [this picture](https://drive.google.com/a/student.uni-lj.si/file/d/0B-KOe14kG58JT3d5S3dDeGdlWU0/view) for a general overview. Don't use `from Orange.data.table import Table`, but just `from Orange.data import x`, as everything is pulled to that level. 
 
-### Weights
+### Weights and other special columns
+Some special columns have been introduced. To simplify just about everything, weights are now always present and default to 1. The column isn't included in the domain, but instead just exists in the table columns as TableBase._WEIGHTS_COLUMN_NAME, right now `__weights__`. This means weights are automatically transferred to subsets and changing weights on a view also chagnes them in the parent. 
+
+`Corpus` has some other special columns, everything should be included in `cls._INTERNAL_COLUMN_NAMES`.
+
+Weights are now accessible solely by `.weights`, no longer `.W`.
+
+### X/Y/metas/weights, values and about setting data
+Previously, all data was held in `np.ndarray`s as X/Y/metas/weights. Now, these are computed properties with data stored in the table itself. An *important distinction* is that the table now holds actual values, not their indices and such. Example: for a discrete variable column, the table now contains `male` and `female`, not `0` and `1`. This allows `t[t.sex == 'male']`. 
+
+X, Y, metas and weights are computed properties which do *not* give the variable descriptors, but rather the computed values--the same as they did before. Taking the above example, `t.Y` with a `class_var` of `DiscreteVariable("sex")` would return a column of zeros and ones. The returned `np.array`s are marked as immutable and attempting to mutate them raises an error. 
+
+As before, X, Y and metas always return 2D matrices, except for Y, which returns 1D if there is only one class variable. `weights` always returns 1D, never `None`. 
 
 ### Categoricals
 
 ### Time datatypes and ops
 
 ### Sparse
+
+### `pandas` compatibility notes, subclassing
+constructor sliced etc, the __new__ shebang, also _metadata
 
 ## What to look for when fixing bugs
 lalal
