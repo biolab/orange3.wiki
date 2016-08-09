@@ -1,4 +1,4 @@
-Orange.data.Table -> pandas.DataFrame migration
+Orange.data.Table -> pd.DataFrame migration
 ===============================================
 _Part of Google Summer of Code 2016, referent: [@sstanovnik](https://github.com/sstanovnik>)._
 
@@ -6,7 +6,7 @@ This page aims to be the progress monitor and later API migration instructions f
 
 ### Goals
  - Compatibility with existing API where sensible, deprecation notices where needed. 
- - New Table _is_ `pandas.DataFrame`
+ - New Table _is_ `pd.DataFrame`
  - SQL data source support (not strictly `pandas`)
  - Nice code docs. 
 
@@ -47,6 +47,8 @@ In pandas, `Series` objects are one-dimensional (where `DataFrame` is 2D and `Pa
 ### Class structure
 The `data` class structure has changed significantly. See [this picture](https://drive.google.com/a/student.uni-lj.si/file/d/0B-KOe14kG58JT3d5S3dDeGdlWU0/view) for a general overview. Don't use `from Orange.data.table import Table`, but just `from Orange.data import x`, as everything is pulled to that level. 
 
+`TableBase` and `SeriesBase` are now the base classes, like the now-defunct `Storage`. This is important for widget connections. All Orange data storage should extend from those. `Table` is dense, `SparseTable` is sparse, but `SparseTable` *does not* extend `Table`. `SqlTable` extends `Table`. `Corpus` extends `SparseTable`. 
+
 ### Weights and other special columns
 Some special columns have been introduced. To simplify just about everything, weights are now always present and default to 1. The column isn't included in the domain, but instead just exists in the table columns as `TableBase._WEIGHTS_COLUMN_NAME`, right now `__weights__`. This means weights are automatically transferred to subsets and changing weights on a view also chagnes them in the parent. 
 
@@ -73,16 +75,29 @@ Time variables are automatically parsed and their time zones registered upon cre
 Filters have been removed, use pandas filtering now. For Select Rows, a filter shim that is required for the GUI was constructed. 
 
 ### Sparse
-An important note right off the bat here is that proper sparse functionality requires (the yet unreleased) pandas `0.19.0`, which fixes a bucketoad of bugs and adds proper multi-type containers. 
+An important note right off the bat here is that proper sparse functionality requires (the yet unreleased) pandas `0.19.0`, which fixes a bucketload of bugs and adds proper multi-type containers. 
 
-
+Sparse now very likely works better than before. A big difference is that the entire table is sparse, not only
+`X`. This unifies behaviour for likely negligible performance loss. A good migration example is in biolab/orange3-text#97. 
 
 ### `pandas` compatibility notes, subclassing
-constructor sliced etc, the __new__ shebang, also _metadata
+Because Orange historically broke `__new__` to enable a MaGiC signature, some compatibility shims had to be employed to conform to `pandas`. `__new__` and `__init__` check if they are being called from pandas internals in quite a roundabout way: checking for pandas-only `args` and `kwargs` signatures (detailed description in the comment block above the relevant code). If so, the Orange constructor is skipped entirely and only the `pandas` part is used. 
+
+Why do we need this complexity? Because `pandas` calls the constructor fairly regularly (even has something like this in its own code called `fastpath`), and because each slicing or `DataFrame` op returns a new object (with possibly shared data) - and to do that, it calls the constructor. To transfer attributes and such, `pandas` has `__finalize__` (that's not python native). 
+
+When subclassing `pandas` objects, you have to override `_constructor`, `_constructor_sliced` for dimensionality reduction and `_constructor_expanddim` for dimensionality expansion. These normally just return the respective classes, but we included a domain transfer mechanism so `SeriesBase` objects retain `TableBase` domains and properties, enabling X/Y/metas/weights. 
+
+To transfer custom properties when slicing etc., all property names *must* be added to `_metadata`. After this, `pandas` will automagically transfer those properties, but not when using some `pandas` global functions, such as `pd.concat`. When subclassint `Table` or similar, remember to *extend* the parent's `_metadata`, not overwrite it. 
+
 
 ## What to look for when fixing bugs
 lalal
 when tests fail when run as a group, not by itself, it's an indexing issue (see global indexing)
+
+
+## List of API breakages and incompatibilities
+This is nearly exhaustive. 
+
 
 ## Future TODOs
 lala
