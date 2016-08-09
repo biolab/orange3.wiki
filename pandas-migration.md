@@ -48,7 +48,7 @@ In pandas, `Series` objects are one-dimensional (where `DataFrame` is 2D and `Pa
 The `data` class structure has changed significantly. See [this picture](https://drive.google.com/a/student.uni-lj.si/file/d/0B-KOe14kG58JT3d5S3dDeGdlWU0/view) for a general overview. Don't use `from Orange.data.table import Table`, but just `from Orange.data import x`, as everything is pulled to that level. 
 
 ### Weights and other special columns
-Some special columns have been introduced. To simplify just about everything, weights are now always present and default to 1. The column isn't included in the domain, but instead just exists in the table columns as TableBase._WEIGHTS_COLUMN_NAME, right now `__weights__`. This means weights are automatically transferred to subsets and changing weights on a view also chagnes them in the parent. 
+Some special columns have been introduced. To simplify just about everything, weights are now always present and default to 1. The column isn't included in the domain, but instead just exists in the table columns as `TableBase._WEIGHTS_COLUMN_NAME`, right now `__weights__`. This means weights are automatically transferred to subsets and changing weights on a view also chagnes them in the parent. 
 
 `Corpus` has some other special columns, everything should be included in `cls._INTERNAL_COLUMN_NAMES`.
 
