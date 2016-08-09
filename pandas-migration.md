@@ -62,10 +62,20 @@ X, Y, metas and weights are computed properties which do *not* give the variable
 As before, X, Y and metas always return 2D matrices, except for Y, which returns 1D if there is only one class variable. `weights` always returns 1D, never `None`. 
 
 ### Categoricals
+Discrete variables are automatically converted into pandas `Categorical` columns. This is the queivalent of R's `factor` and tightly constrains values onto the predefined values. As such, you cannot modify an element (or an a row) where that column's value doesn't exist in the registered values, at least before modifying them. Upon creating, `DiscreteVariable.values` is synced with the column's allowed values, with the proper ordering flag. Care must be taken when apending rows to tables, but shouldn't pose a problem in most cases. 
 
 ### Time datatypes and ops
+pandas has native `datetime` columns, in the same way as the categorical column type is `category`. This allows a whole bunch of nice temporal processing functionality to be inherited from pandas. Also, the following works: `t[t.timecol > '2015-06-07'].` 
+
+Time variables are automatically parsed and their time zones registered upon creating/reading a table. Otehr functionality is inherited directly from pandas. The numeric value is unix time in seconds, internally, in the table, time values are represented by a native pandas data type.
+
+### Filters
+Filters have been removed, use pandas filtering now. For Select Rows, a filter shim that is required for the GUI was constructed. 
 
 ### Sparse
+An important note right off the bat here is that proper sparse functionality requires (the yet unreleased) pandas `0.19.0`, which fixes a bucketoad of bugs and adds proper multi-type containers. 
+
+
 
 ### `pandas` compatibility notes, subclassing
 constructor sliced etc, the __new__ shebang, also _metadata
