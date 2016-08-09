@@ -36,7 +36,7 @@ While Tables should be immutable, sometimes one would like to change a value (or
 A `pd.DataFrame` has [no implicit boolean value](http://pandas.pydata.org/pandas-docs/stable/gotchas.html#using-if-truth-statements-with-pandas). Do not write `if data` or `if not data`, instead use `if data is not None` or `if data.isnull().any().any()` or similar. Most widgets have this error. 
 
 ### Iterating
-Iterating through a `pd.DataFrame` gives column names, not rows, consistent with t[...] selection. However, `len(table)` gives the number of rows in the table. Blame pandas. To iterate over rows, use `t.iterrows()` which yields tuples of `(row_index, row_series)`. See [iterrows](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iterrows.html), [itertuples](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.itertuples.html) and [iteritems](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iteritems.html) for alternatives. 
+Iterating through a `pd.DataFrame` gives column names, not rows, consistent with `t[...]` selection. However, `len(table)` gives the number of rows in the table. Blame pandas. To iterate over rows, use `t.iterrows()` which yields tuples of `(row_index, row_series)`. See [iterrows](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iterrows.html), [itertuples](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.itertuples.html) and [iteritems](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iteritems.html) for alternatives. 
 
 ### Domain and columns
 The domain hasn't changed much. What has changed is that `Variable` now extends `str`, which allows Variables to be used in table column names and for indexing with `col = t[variable]`. Column names are pure strings by default, but can be Variables--this is discouraged, because strings work just as well if not better. 
@@ -63,6 +63,8 @@ X, Y, metas and weights are computed properties which do *not* give the variable
 
 As before, X, Y and metas always return 2D matrices, except for Y, which returns 1D if there is only one class variable. `weights` always returns 1D, never `None`. 
 
+I feel like this is a very major change that needs to be emphasised, *emphasised*, __emphasised__. `Table.X`, `Table.Y`, `Table.metas` and `Table.weights` are *read-only, computed properties*, and this cannot be set. Set or modify individual columns the `pandas` way if you need to. 
+
 ### Categoricals
 Discrete variables are automatically converted into pandas `Categorical` columns. This is the queivalent of R's `factor` and tightly constrains values onto the predefined values. As such, you cannot modify an element (or an a row) where that column's value doesn't exist in the registered values, at least before modifying them. Upon creating, `DiscreteVariable.values` is synced with the column's allowed values, with the proper ordering flag. Care must be taken when apending rows to tables, but shouldn't pose a problem in most cases. 
 
@@ -80,6 +82,11 @@ An important note right off the bat here is that proper sparse functionality req
 Sparse now very likely works better than before. A big difference is that the entire table is sparse, not only
 `X`. This unifies behaviour for likely negligible performance loss. A good migration example is in biolab/orange3-text#97. 
 
+### Sparsity and density
+Tables now use `.is_sparse` and `.is_dense` instead of `.density` returning some not-quite-enum. The previous `Table.DENSE|SPARSE|SPARSE_BOOL` do not exist any more. 
+
+The density of a dense *and* a sparse table is defined as the number of undefined values in the table. For dense, this is computed with `.isnull()`, for sparse, this uses the default `pandas` functionality, which takes into account `fill_value` (always np.nan for us).
+
 ### `pandas` compatibility notes, subclassing
 Because Orange historically broke `__new__` to enable a MaGiC signature, some compatibility shims had to be employed to conform to `pandas`. `__new__` and `__init__` check if they are being called from pandas internals in quite a roundabout way: checking for pandas-only `args` and `kwargs` signatures (detailed description in the comment block above the relevant code). If so, the Orange constructor is skipped entirely and only the `pandas` part is used. 
 
@@ -87,7 +94,15 @@ Why do we need this complexity? Because `pandas` calls the constructor fairly re
 
 When subclassing `pandas` objects, you have to override `_constructor`, `_constructor_sliced` for dimensionality reduction and `_constructor_expanddim` for dimensionality expansion. These normally just return the respective classes, but we included a domain transfer mechanism so `SeriesBase` objects retain `TableBase` domains and properties, enabling X/Y/metas/weights. 
 
-To transfer custom properties when slicing etc., all property names *must* be added to `_metadata`. After this, `pandas` will automagically transfer those properties, but not when using some `pandas` global functions, such as `pd.concat`. When subclassint `Table` or similar, remember to *extend* the parent's `_metadata`, not overwrite it. 
+To transfer custom properties when slicing etc., all property names *must* be added to `_metadata`. After this, `pandas` will automagically transfer those properties, but not when using some `pandas` global functions, such as `pd.concat`. When subclassing `Table` or similar, remember to *extend* the parent's `_metadata`, not overwrite it. 
+
+The MRO of the new classes is `Orange` first, `pandas` second. This means you can override any 2D pandas functionality by redefining in `TableBase`. 
+
+### From `pd.DataFrame` to `Table`
+Generally, `Table(df)` works via `Table.from_dataframe`. This infers the domain, but you can pass one to skip that. 
+
+### Where has the `Value` gone? Also `Instance`. And `.columns`
+Unneeded. `Value` was a remnant of C, `Instance` (`RowInstance` in particular) now has an analog in `SeriesBase`. `.columns` is not needed because pandas kind of already supports that with attribute access.
 
 
 ## What to look for when fixing bugs
