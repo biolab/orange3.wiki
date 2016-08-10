@@ -1,6 +1,5 @@
 Welcome to the orange3 wiki!
 
-### [Google Summer of Code 2016](https://github.com/biolab/orange3/wiki/GSoC-2016) information here.
 
 ## Installation Guides
 
@@ -19,3 +18,7 @@ Welcome to the orange3 wiki!
 ## Development Guides
 
 [Porting Porting Orange2 widgets to Orange3](https://github.com/biolab/orange3/wiki/Porting-Orange2-widgets-to-Orange3)
+
+## GSoC 2016
+
+[Information on projects](https://github.com/biolab/orange3/wiki/GSoC-2016)
