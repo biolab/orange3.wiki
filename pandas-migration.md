@@ -151,5 +151,12 @@ spark instead of sql, addon not base
 fix basic stats, contingency, distributions, also the weird structs for them
 domain inference for sparse
 performance, see how many copies are made
+performance in LOO (all parallel things), does importing Orange take a while and is slow because of that?
 can't see the forest for the trees issues
 see what has changed in pandas 0 19 0 and adapt if needed
+update documentation
+probably transform .Y to return 2d? arch decision
+improve timevariable processing (timezone discovery could be faster)
+append breaks pandas functionality, but is used by pandas internally, migrate away from that (use concatenate)
+check widgets input, may have broken some things because of the table class structure change
+customezed repr and str, currently pandas
