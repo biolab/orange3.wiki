@@ -114,8 +114,17 @@ A lot of cython code was removed and replaced with pandas. This includes conting
 Should be faster. Also used for Excel files. A slightly different approach is used to try to infere the Orange header: first, the first 3 rows are read, then the rest. Check out `CsvReader` in `data/io.py` if you want to know more. 
 
 ## What to look for when fixing bugs
-lalal
-when tests fail when run as a group, not by itself, it's an indexing issue (see global indexing)
+
+ - When a test fails fail when run in a group, but not when run by itself, it's an indexing issue (see the global indexing section).
+ - When there is a column mismatch, check for columns from `_INTERNAL_COLUMN_NAMES`. 
+ - Are you constructing matrices (ad-hoc) with numeric values of otherwise textual discrete attributes? Don't do that. Also keep in mind that mixing strings and numbers in numpy arrays forces the whole dtype to `object`, use an ad-hoc list instead.
+ - Tables don't have and implicit boolean value, as a consequence assertEqual(t1, t2) doesn't work because of an implicit bool of a boolean matrix. 
+ - Try not to use `"?"` for invalid values, use `np.nan`. 
+ - Using proper pandas indexing? See [indexing](#indexing) above.
+ - Iterating properly? See [iterating](#iterating) above. 
+ - Comparison of Tables with `.equals` failing? Check if the indexes are different, likely due to global indexing. If so, override one of them. 
+ - Can't read a small, hand-written CSV file in a test? Use `@mock.patch("Orange.data.io.CSVReader.DELIMITERS", your_delimiter)` to force the sniffer to output a specific delimiter. 
+ - Use `setUp` instead of `setUpClass` to avoid funny inter-test state.
 
 
 ## List of API breakages and incompatibilities
@@ -124,7 +133,7 @@ In rough order of prominence, descending.
  - Indexing. Use `.loc`, `.iloc` and similar, see [the dev note](#indexing) for more.
  - `Table`s now hold actual values instead of integer/float descriptors. 
  - `Variable.to_val` converts from a descriptor to a value used in X/Y/metas. 
- - X/Y/metas aren't settable any more, are computed properties. 
+ - X/Y/metas aren't settable any more, are computed properties (not even views). 
  - Iterating doesn't work the way you'd expect, see [the dev note](#iterating)
  - No more `.W`, always `.weights`. 
  - No implicit boolean value for the table.
@@ -136,5 +145,7 @@ In rough order of prominence, descending.
  - `SeriesBase` has `.X`, not `.x` like `RowInstance` had previously. 
  - `len(SqlTable)` now returns the number of downloaded and stored rows, not the length of the database. 
 
-## Future TODOs
-lala
+## Future TODOs and architectural wishlist
+spark instead of sql, addon not base
+fix basic stats, contingency, distributions, also the weird structs for them
+domain inference for sparse
