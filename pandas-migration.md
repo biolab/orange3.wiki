@@ -125,6 +125,7 @@ Should be faster. Also used for Excel files. A slightly different approach is us
  - Comparison of Tables with `.equals` failing? Check if the indexes are different, likely due to global indexing. If so, override one of them. 
  - Can't read a small, hand-written CSV file in a test? Use `@mock.patch("Orange.data.io.CSVReader.DELIMITERS", your_delimiter)` to force the sniffer to output a specific delimiter. 
  - Use `setUp` instead of `setUpClass` to avoid funny inter-test state.
+ - Does `pandas` maybe not return the correct data type? It could be a pandas bug, subclassing isn't completely there yet. 
 
 
 ## List of API breakages and incompatibilities
@@ -149,3 +150,6 @@ In rough order of prominence, descending.
 spark instead of sql, addon not base
 fix basic stats, contingency, distributions, also the weird structs for them
 domain inference for sparse
+performance, see how many copies are made
+can't see the forest for the trees issues
+see what has changed in pandas 0 19 0 and adapt if needed
