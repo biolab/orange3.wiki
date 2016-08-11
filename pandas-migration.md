@@ -13,6 +13,21 @@ This page aims to be the progress monitor and later API migration instructions f
 ### Progress, TODOs, Functionality mapping table
 See [this Google Sheet](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/edit?usp=sharing) for something with more flexibility than this wiki's tables. It is basically a development timeline, including both research and TODOs (with detailed notes). Useful for exploring decisions in-depth.
 
+# Scripting-facing changes
+ - Orange now uses the same indexing as `pandas`. I'll leave the explanation to [their documentation](http://pandas.pydata.org/pandas-docs/stable/indexing.html). 
+ - If you try to change values in `table.X`, `table.Y` or `table.metas`, you'll get an error. The new way of setting data is directly, the `pandas` way. See the above indexing link. 
+ - The table contains actual values directly, instead of e.g. integer indices of the discrete variable's values. This is much more intuitive, and the numeric data is transparently compputed when using `X`, `Y` or `metas`.
+ - Read up on `pandas`' `Caterogical` [here](http://pandas.pydata.org/pandas-docs/stable/categorical.html), which is used for discrete variables if you will be doing anything in-depth with them. 
+ - `table.W` has been replaced with `table.weights`
+ - `RowInstance`s have been removed. The new equivalent is `TableSeries`, which works similarly to `Table` for learning purposes. 
+ - Filtering rows is no longer done with `Filter`s, but instead with `pandas`' filtering. Much better. 
+ - A `Table` does not have an implicit `bool` value, so `if table` does not work. Use specific operators like `if table is not None`, `if not len(table)` and so on. 
+ - Weights are now set through `Table.set_weights`, which accepts a scalar, a sequence, or an existing column name. 
+ - Datetime operations on `TimeVariable` columns are now backed by `pandas`, which means they're much better than before.
+ - Sparse support is much better! However, the whole `SparseTable` is sparse now, not just the `X` part. `X`, `Y` and `metas` return dense matrices if they contain `StringVariables` - this is a `scipy` limitation. 
+ - `Variable.to_val` now transforms a descriptor into its numeric value: e.g. `"male"` into `1` where `variable.values == ["female", "male"]`. 
+ - `Table.get_column_view` is no more, replaced by `pandas`' own attribute column access. If the column name is a valid Python identifier, `table.column_name` is the same as `table["column_name"]`.
+
 # Migration and developer guide
 When this project is "complete", the work will not be over. What follows is a general guide to porting existing code to the new API (because of several breaking changes), what to be mindful of when fixing bugs that could be related to `pandas`, as well as some TODOs that will likely have to be completed to make the product fully stable.
 
@@ -138,9 +153,9 @@ In rough order of prominence, descending.
  - Iterating doesn't work the way you'd expect, see [the dev note](#iterating)
  - No more `.W`, always `.weights`. 
  - No implicit boolean value for the table.
- - Were in-place, are not any more: `Table.append`, `Table.shuffle`, `Corpus.extend_corpus`.
+ - Were in-place, are not any more: `Table.shuffle`, `Corpus.extend_corpus`.
  - "Deleting" rows works by selecting an opposite subset, not by `del t[i]`. 
- - Inserting and extending does not exist any more, as the row order is not important - use `.append`.
+ - Inserting and extending does not exist any more, as the row order is not important - use `Table.concatenate`.
  - Due to the use of `Categorical`s, discrete variables are much more constrained. 
  - No more `Filter`s, `Instance`s (except in `sql/compat`, ugly) and `Value`s.
  - `SeriesBase` has `.X`, not `.x` like `RowInstance` had previously. 
