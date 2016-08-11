@@ -54,7 +54,7 @@ A `pd.DataFrame` has [no implicit boolean value](http://pandas.pydata.org/pandas
 Iterating through a `pd.DataFrame` gives column names, not rows, consistent with `t[...]` selection. However, `len(table)` gives the number of rows in the table. Blame pandas. To iterate over rows, use `t.iterrows()` which yields tuples of `(row_index, row_series)`. See [iterrows](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iterrows.html), [itertuples](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.itertuples.html) and [iteritems](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iteritems.html) for alternatives. 
 
 ### Domain and columns
-The domain hasn't changed much. What has changed is that `Variable` now extends `str`, which allows Variables to be used in table column names and for indexing with `col = t[variable]`. Column names are pure strings by default, but can be Variables--this is discouraged, because strings work just as well if not better. 
+The domain hasn't changed much. What has changed is that `Variable` now extends `str`, which allows `Variable`s to be used in table column names and for indexing with `col = t[variable]`. Column names are pure strings by default, but can be Variables--this is discouraged, because strings work just as well if not better. 
 
 ### TableSeries
 In pandas, `Series` objects are one-dimensional (where `DataFrame` is 2D and `Panel` is 3D). They can be either rows or columns and behave the same. They're almost exactly like the previous `RowInstance` and provide `.X`, `.Y`, `.metas` and `.weights` for compatibility. The domain is transparently passed to the series when selected from a Table. 
@@ -177,4 +177,4 @@ In rough order of prominence, descending.
  - Transform `.Y` to return 2D. 
  - Improve timevariable processing (timezone discovery could be faster).
  - Sheck widgets' inputs, some things may have broken because of the table class structure change.
- - Customized `repr` and `str`. Currently just the `pandas` default`. 
+ - Customized `repr` and `str`. Currently just the `pandas` default. 
