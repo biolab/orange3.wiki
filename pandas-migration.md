@@ -162,16 +162,19 @@ In rough order of prominence, descending.
  - `len(SqlTable)` now returns the number of downloaded and stored rows, not the length of the database. 
 
 ## Future TODOs and architectural wishlist
-spark instead of sql, addon not base
-fix basic stats, contingency, distributions, also the weird structs for them
-domain inference for sparse
-performance, see how many copies are made
-performance in LOO (all parallel things), does importing Orange take a while and is slow because of that?
-can't see the forest for the trees issues
-see what has changed in pandas 0 19 0 and adapt if needed
-update documentation
-probably transform .Y to return 2d? arch decision
-improve timevariable processing (timezone discovery could be faster)
-append breaks pandas functionality, but is used by pandas internally, migrate away from that (use concatenate)
-check widgets input, may have broken some things because of the table class structure change
-customezed repr and str, currently pandas
+ - Remove the whole `SqlTable` shebang and create a new Apache Spark addon.
+    - Completely separate widgets, with a transformation/sampler widget to transform the Spark structure into a `Table`. 
+    - Don't try to maintain compatibility with `Table`, it's too much work. Create a new table-like structure that encloses Spark's `DataFrame` (not compatible with pandas') and has a domain and other needed things. 
+    - The most work would likely be with widgets, so some plan on how to use existing visualization widgets (with subclassing) woudl be nice. Just changing `setData` would be ideal. 
+ - Fix basic stats, distributions, contingency. They have weird call paterns with even weirder structs, decide how to clean that up. pandas has `.describe()`, so use that. 
+    - Contingency may need to be directed back to the cython implementation for speed. 
+ - Domain inference for sparse matrices.
+ - Performance improvements:
+    - See how many copies of tables are made. Maybe too many, because of some old pipeline that now copies everything unnecessarily - likely due to the fact `X`, `Y` and `metas` aren't primary storage any more.
+    - LOO has problems. Actually, all parallel things. Does importing Orange take a while and is slow because of that?
+ - Any can't-see-the-forest-for-the-trees issues that I missed.
+ - See what has changed in `pandas 0.19.0` and adapt as needed.
+ - Transform `.Y` to return 2D. 
+ - Improve timevariable processing (timezone discovery could be faster).
+ - Sheck widgets' inputs, some things may have broken because of the table class structure change.
+ - Customized `repr` and `str`. Currently just the `pandas` default`. 
