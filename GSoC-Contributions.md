@@ -1,0 +1,74 @@
+These are the student contributions that the Orange project obtained
+through [Google Summer of  Code][GSoC] program through the years.
+[GSoC]: https://summerofcode.withgoogle.com
+
+<!-- Template for adding new projects:
+
+### Project Title
+
+by [**Name / handle**](#optional link to yourself)
+
+Short project description, followed by a list of relevant links with visible contributions. Make two empty lines between headings. Use preview. See examples.
+
+* https://github.com/biolab/orange3/pulls?q=is:pr+author:<USERNAME>
+* https://github.com/biolab/orange3/commits/master?author=<USERNAME>
+* http://blog.biolab.si/2016/08/05/rule-induction-part-i-scripting/
+
+-->
+
+
+GSoC 2016
+---------
+
+
+
+
+GSoC 2012
+---------
+
+### Computer Vision Add-On for Orange
+
+by **Andrej T.**
+
+Development of a add-on (set of widgets for Orange Canvas) that will introduce computer vision functionality to Orange. The core of the add-on will be the Python computer vision library OpenCV. The development of this add-on and the gathered findings will be then used for improving the Orange core.
+
+
+### Multi-Target Learning for Orange
+
+by **Miran Levar**
+
+Orange already has a multi-target tree learner, but it is written in python and is therefore slow, especially when used in a random forest. Implementing the multi-target tree learner in C++ would quicken classification considerably and also lower its spatial complexity. The tree learner would be based on the Top-down induction of clustering trees proposed by Blockeel and De Raedt and would extend Orange's SimpleTreeLearner. Because tree learning algorithms really come to life inside random forests, integration with Orange's random forest would be another focal point. Orange is progressing towards version 3.0, therefore the implemented code would be integrated with the new version. Once the algorithms are implemented and integrated, an experimental study would be performed comparing the implemented multi-target tree classifier with established multi-target classifiers (e.g. PLS, Bayesian classifiers) on benchmark datasets. Finally, tests, documentation and scripting reference would be written.
+
+
+### Widgets for Statistics
+
+by **Amela Rakanović**
+
+The goal of this project is implementing a set of standard statistical methods in Orange in its own spirit and style. A lot of code for various statistical methods already exists in Python; we will not reimplement what we can reuse. The bulk of the work will be implementation of widgets and not of statistical computation. It is my hope that the project will encourage others to contribute more widgets of this kind.
+
+
+GSoC 2011
+---------
+
+### 2D Visualization Using PyQt
+
+by **Noughmad**
+
+Replace the current graph framework based on PyQwt with a pure Qt implementation. This allows greater flexibility, which would be used to make graphs prettier and more readable. It also removes a dependency on PyQwt, which is not available for Python 3.
+
+
+### Matrix Factorization Techniques for Data Mining
+
+by [**Marinka Žitnik**](http://helikoid.si/)
+
+Our objective is to provide the Orange community with a unified and efficient interface to matrix factorization algorithms and methods. For that purpose we will develop a scripting library which will include a number of published factorization algorithms and initialization methods and will facilitate the combination of these to produce new strategies. Extensive documentation, working examples and visualization methods will be provided to help with the interpretation of the results.
+
+* https://github.com/marinkaz/nimfa
+* http://nimfa.biolab.si
+
+
+### Multi-Label Classification
+
+by **Wencan Luo**
+
+The main goal of multi-label classification is to extend the Orange to support multi-label, including dataset support, two basic multi-label classifications-problem-transformation methods & algorithm adaptation methods, evaluation measures, GUI support, documentation, testing, and so on.
