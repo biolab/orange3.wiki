@@ -162,6 +162,7 @@ In rough order of prominence, descending.
  - `len(SqlTable)` now returns the number of downloaded and stored rows, not the length of the database. 
 
 ## Future TODOs and architectural wishlist
+ - Go through the whole codebase and see where there could be very nice pandas functions used, instead of some weird workarounds using numpy and nulls. This is a big endeavour, but it would speed up orange and ensure stability. 
  - Remove the whole `SqlTable` shebang and create a new Apache Spark addon.
     - Completely separate widgets, with a transformation/sampler widget to transform the Spark structure into a `Table`. 
     - Don't try to maintain compatibility with `Table`, it's too much work. Create a new table-like structure that encloses Spark's `DataFrame` (not compatible with pandas') and has a domain and other needed things. 
