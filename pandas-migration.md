@@ -186,6 +186,5 @@ In rough order of prominence, descending.
  - Any can't-see-the-forest-for-the-trees issues that I missed.
  - See what has changed in `pandas 0.19.0` and adapt as needed.
  - Transform `.Y` to return 2D. 
- - Improve timevariable processing (timezone discovery could be faster).
- - Sheck widgets' inputs, some things may have broken because of the table class structure change.
- - Customized `repr` and `str`. Currently just the `pandas` default. 
+ - Improve `TimeVariable` processing (timezone discovery could likely be faster).
+ - Check widgets' inputs, some things may have broken because of the table class structure change.
