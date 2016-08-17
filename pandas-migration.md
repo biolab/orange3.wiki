@@ -27,11 +27,17 @@ See [this Google Sheet](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0
  - Sparse support is much better! However, the whole `SparseTable` is sparse now, not just the `X` part. `X`, `Y` and `metas` return dense matrices if they contain `StringVariables` - this is a `scipy` limitation. 
  - `Variable.to_val` now transforms a descriptor into its numeric value: e.g. `"male"` into `1` where `variable.values == ["female", "male"]`. 
  - `Table.get_column_view` is no more, replaced by `pandas`' own attribute column access. If the column name is a valid Python identifier, `table.column_name` is the same as `table["column_name"]`.
+ - `Table.checksum` was removed in favour of `hash(Table)`
+ - `Table.shuffle` was removed in favour of the `pandas` `t.sample(frac=1)`. 
+ - A new `Table.merge` method was added - a wrapper for `pd.DataFrame.merge` which handles internal columns and the domain. 
 
 # Migration and developer guide
 When this project is "complete", the work will not be over. What follows is a general guide to porting existing code to the new API (because of several breaking changes), what to be mindful of when fixing bugs that could be related to `pandas`, as well as some TODOs that will likely have to be completed to make the product fully stable.
 
 ## Porting existing code & general guide
+### New additions and benefits
+As expected from a porting project, not much functionality was explicitly added. However, you get to use all of `pandas`' functionality for time series, `DataFrame` handling (e.g. `merge` is wrapped to handle Orange specifics), filtering, sparse features and other things. Expect a more stable codebase with new features and bugfixes being added by proxy by `pandas`. 
+
 ### Indexing
 Indexing as it was pre-pandas doesn't exist any more. It is replaced by pure pandas indexing. Read up on it [here](http://pandas.pydata.org/pandas-docs/stable/indexing.html), especially the different behaviours and selectors (like `.ix`) and the notion of integer position and the index. In short, `t.iloc[i]` gets the ith row of the table, whereas `t.loc[i]` returns the row where the index value (in pandas not necessarily an integer) is i. With unique indexing in Orange (explained later), the latter almost never works. Boolean indexing works with either `loc`, `iloc` or just `t[...]`.
 
@@ -51,6 +57,8 @@ While Tables should be immutable, sometimes one would like to change a value (or
 A `pd.DataFrame` has [no implicit boolean value](http://pandas.pydata.org/pandas-docs/stable/gotchas.html#using-if-truth-statements-with-pandas). Do not write `if data` or `if not data`, instead use `if data is not None` or `if data.isnull().any().any()` or similar. Most widgets have this error. 
 
 ### Iterating
+*This topic is undecided, iteration may preserve previous Orange behaviour if that is decided upon.*
+
 Iterating through a `pd.DataFrame` gives column names, not rows, consistent with `t[...]` selection. However, `len(table)` gives the number of rows in the table. Blame pandas. To iterate over rows, use `t.iterrows()` which yields tuples of `(row_index, row_series)`. See [iterrows](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iterrows.html), [itertuples](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.itertuples.html) and [iteritems](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.iteritems.html) for alternatives. 
 
 ### Domain and columns
@@ -160,6 +168,8 @@ In rough order of prominence, descending.
  - No more `Filter`s, `Instance`s (except in `sql/compat`, ugly) and `Value`s.
  - `SeriesBase` has `.X`, not `.x` like `RowInstance` had previously. 
  - `len(SqlTable)` now returns the number of downloaded and stored rows, not the length of the database. 
+ - `Table.checkssum` removed, use `hash(Table)`.
+ - `Table.shuffle` removed, use `t.sample(frac=1)`. 
 
 ## Future TODOs and architectural wishlist
  - Go through the whole codebase and see where there could be very nice pandas functions used, instead of some weird workarounds using numpy and nulls. This is a big endeavour, but it would speed up orange and ensure stability. 
