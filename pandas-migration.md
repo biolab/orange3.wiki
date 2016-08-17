@@ -30,6 +30,7 @@ See [this Google Sheet](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0
  - `Table.checksum` was removed in favour of `hash(Table)`
  - `Table.shuffle` was removed in favour of the `pandas` `t.sample(frac=1)`. 
  - A new `Table.merge` method was added - a wrapper for `pd.DataFrame.merge` which handles internal columns and the domain. 
+ - No more `Table.from_table_rows`, use `pandas` indexing and slicing.
 
 # Migration and developer guide
 When this project is "complete", the work will not be over. What follows is a general guide to porting existing code to the new API (because of several breaking changes), what to be mindful of when fixing bugs that could be related to `pandas`, as well as some TODOs that will likely have to be completed to make the product fully stable.
@@ -161,7 +162,8 @@ In rough order of prominence, descending.
  - Iterating doesn't work the way you'd expect, see [the dev note](#iterating)
  - No more `.W`, always `.weights`. 
  - No implicit boolean value for the table.
- - Were in-place, are not any more: `Table.shuffle`, `Corpus.extend_corpus`.
+ - Were in-place, are not any more: `Corpus.extend_corpus`.
+ - Removed `Table,from_table_rows`, use proper `pandas` indexing and slicing. 
  - "Deleting" rows works by selecting an opposite subset, not by `del t[i]`. 
  - Inserting and extending does not exist any more, as the row order is not important - use `Table.concatenate`.
  - Due to the use of `Categorical`s, discrete variables are much more constrained. 
