@@ -7,7 +7,7 @@ This page aims to be the progress monitor and later API migration instructions f
 ### Goals
  - Compatibility with existing API where sensible, deprecation notices where needed. 
  - New Table _is_ `pd.DataFrame`
- - SQL data source support (not strictly `pandas`)
+ - <sup><sub>SQL data source support (not strictly `pandas`)</sub></sup>
  - Nice code docs. 
 
 ### Progress, TODOs, Functionality mapping table
