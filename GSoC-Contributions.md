@@ -20,7 +20,15 @@ Short project description, followed by a list of relevant links with visible con
 GSoC 2016
 ---------
 
+### Orange Add-on: Educational Series
 
+by *Primož Godec*
+
+An educational series of Orange widgets can be used for a demonstration of several key data mining and machine learning procedures in a classroom. The widgets are useful for beginners to understand the inner working of key algorithms in the data mining and for teachers to be able to visually explain various methods. The result of my work as a part of GSOC are tree widgets that are part of Orange Educational Add-on: Interactive k-Means widget, Polynomial Classification widget and Gradient Descent widget. Follows links with the code and blog posts.
+
+* https://github.com/biolab/orange3-educational/commits/master?author=PrimozGodec
+* http://blog.biolab.si/2016/08/16/polynomial-classification/
+* http://blog.biolab.si/2016/08/12/interactive-k-means/
 
 
 GSoC 2012
