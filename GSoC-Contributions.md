@@ -46,6 +46,18 @@ This project consolidates the whole Orange data structure architecture and ports
 * https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/
 
 
+### Orange Add-on: Text Mining
+
+by **Aliaksei Sukharevich**
+
+The goal of this project iwas to improve the Orange3-Text add-on and make it an even more powerful tool for text mining. During the project Twitter's and Wikipedia's public RESTful services were connected to the add-on. Some of the already existing widgets and modules were redesigned and/or reimplemented (`Preprocess Text`, `TopicModeling`, `Bag Of Words` and `Tf-Idf`). Finally, `Simhash`, `Ngrams` and `POS Tagging` widgets were introduced.
+
+* https://github.com/biolab/orange3-text
+* https://github.com/biolab/orange3-text/commits/master?author=s-alexey&since=2016-04-01&till=2016-09-01
+* http://orange3-text.readthedocs.io/
+* http://blog.biolab.si/2016/07/05/rehaul-of-text-mining-add-on/
+
+
 GSoC 2012
 ---------
 
