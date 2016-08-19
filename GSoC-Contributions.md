@@ -34,6 +34,18 @@ An educational series of Orange widgets can be used for a demonstration of sever
 * [Documentation](http://orange3-educational.readthedocs.io/)
 
 
+### Porting Orange.data.Table to pandas.DataFrame
+
+by **Sašo Stanovnik**
+
+This project consolidates the whole Orange data structure architecture and ports it to `pandas`, which provides a stable and mature framework for data storage. It includes an API redesign, a massive amount of refactorings and improvements and the removal of several legacy, unused behaviours. The aim is to make Orange more accessible to users already familiar with `pandas`, while still preserving as much compatibility with the existing Orange interaction as possible and where sensible. The result is a completely functional core Orange, save for undiscovered bugs. Extensive documentation of the changes, a migration guide, and a further work list exist in the Orange wiki.
+
+* [Core pull request.](https://github.com/biolab/orange3/pull/1347)
+* [Text addon migration pull request.](https://github.com/biolab/orange3-text/pull/97)
+* [The wiki page.](https://github.com/biolab/orange3/wiki/pandas-migration)
+* [Development notes Google Sheet.](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/edit?usp=sharing)
+
+
 GSoC 2012
 ---------
 
