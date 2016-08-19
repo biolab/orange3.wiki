@@ -24,3 +24,5 @@ Welcome to the orange3 wiki!
 ## GSoC 2016
 
 [Information on projects](https://github.com/biolab/orange3/wiki/GSoC-2016)
+
+[Contributions](https://github.com/biolab/orange3/wiki/GSoC-Contributions)
