@@ -39,6 +39,11 @@ When this project is "complete", the work will not be over. What follows is a ge
 ### New additions and benefits
 As expected from a porting project, not much functionality was explicitly added. However, you get to use all of `pandas`' functionality for time series, `DataFrame` handling (e.g. `merge` is wrapped to handle Orange specifics), filtering, sparse features and other things. Expect a more stable codebase with new features and bugfixes being added by proxy by `pandas`. 
 
+### Subclassing `Table` and `SparseTable`
+Read the [pandas subclassing instructions](http://pandas.pydata.org/pandas-docs/stable/internals.html#subclassing-pandas-data-structures) for an intro to subclassing `pandas`. This section only mentions Orange specifics. 
+
+*Extend* `_metadata` (not overwrite) if you want to specify any additional attributes. *Any* custom attribute, no matter how temporary, must be included, otherwise it won't work. If you define custom column names, include the in `_INTERNAL_COLUMN_NAMES`, which, again, you need to *extend*. Use and maybe modify `_is_orange_construction_path` to pass through constructions that weren't called implicitly - `pandas` uses the constructor every time we want a subset or anything similar. 
+
 ### Indexing
 Indexing as it was pre-pandas doesn't exist any more. It is replaced by pure pandas indexing. Read up on it [here](http://pandas.pydata.org/pandas-docs/stable/indexing.html), especially the different behaviours and selectors (like `.ix`) and the notion of integer position and the index. In short, `t.iloc[i]` gets the ith row of the table, whereas `t.loc[i]` returns the row where the index value (in pandas not necessarily an integer) is i. With unique indexing in Orange (explained later), the latter almost never works. Boolean indexing works with either `loc`, `iloc` or just `t[...]`.
 
