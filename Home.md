@@ -15,6 +15,8 @@ Welcome to the orange3 wiki!
 
 [Installation of PostgreSQL extensions](https://github.com/biolab/orange3/wiki/Installation-of-PostgreSQL-extensions)
 
+[Contributions](https://github.com/biolab/orange3/wiki/GSoC-Contributions)
+
 ## Development Guides
 
 [Porting Orange2 widgets to Orange3](https://github.com/biolab/orange3/wiki/Porting-Orange2-widgets-to-Orange3)
