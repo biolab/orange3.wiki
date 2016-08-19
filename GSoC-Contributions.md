@@ -26,12 +26,12 @@ by **Primož Godec**
 
 An educational series of Orange widgets can be used for a demonstration of several key data mining and machine learning procedures in a classroom. The widgets are useful for beginners to understand the inner working of key algorithms in the data mining and for teachers to be able to visually explain various methods. The result of my work as a part of GSoC are three widgets that are part of the Orange Educational Add-on: Interactive *k*-Means widget, Polynomial Classification widget and Gradient Descent widget. 
 
-* [Add-on source code](https://github.com/biolab/orange3-educational)
-* [Primož's code](https://github.com/biolab/orange3-educational/commits/master?author=PrimozGodec)
-* [Primož's code for core Orange](https://github.com/biolab/orange3/commits/master?author=PrimozGodec)
-* [Blog on Polynomial Classification](http://blog.biolab.si/2016/08/16/polynomial-classification/)
-* [Blog on Interactive k-Means](http://blog.biolab.si/2016/08/12/interactive-k-means/)
-* [Documentation](http://orange3-educational.readthedocs.io/)
+* https://github.com/biolab/orange3-educational
+* https://github.com/biolab/orange3-educational/commits/master?author=PrimozGodec
+* https://github.com/biolab/orange3/commits/master?author=PrimozGodec
+* http://orange3-educational.rtfd.io/
+* http://blog.biolab.si/2016/08/16/polynomial-classification/
+* http://blog.biolab.si/2016/08/12/interactive-k-means/
 
 
 ### Porting Orange.data.Table to pandas.DataFrame
@@ -40,10 +40,10 @@ by **Sašo Stanovnik**
 
 This project consolidates the whole Orange data structure architecture and ports it to `pandas`, which provides a stable and mature framework for data storage. It includes an API redesign, a massive amount of refactorings and improvements and the removal of several legacy, unused behaviours. The aim is to make Orange more accessible to users already familiar with `pandas`, while still preserving as much compatibility with the existing Orange interaction as possible and where sensible. The result is a completely functional core Orange, save for undiscovered bugs. Extensive documentation of the changes, a migration guide, and a further work list exist in the Orange wiki.
 
-* [Core pull request.](https://github.com/biolab/orange3/pull/1347)
-* [Text addon migration pull request.](https://github.com/biolab/orange3-text/pull/97)
-* [The wiki page.](https://github.com/biolab/orange3/wiki/pandas-migration)
-* [Development notes Google Sheet.](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/edit?usp=sharing)
+* https://github.com/biolab/orange3/pull/1347
+* https://github.com/biolab/orange3-text/pull/97
+* https://github.com/biolab/orange3/wiki/pandas-migration
+* https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/
 
 
 GSoC 2012
