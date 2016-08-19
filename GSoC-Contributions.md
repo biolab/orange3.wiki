@@ -43,7 +43,7 @@ This project consolidates the whole Orange data structure architecture and ports
 * https://github.com/biolab/orange3/pull/1347
 * https://github.com/biolab/orange3-text/pull/97
 * https://github.com/biolab/orange3/wiki/pandas-migration
-* https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/
+* [The Google Sheet work log](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/)
 
 
 ### Orange Add-on: Text Mining
