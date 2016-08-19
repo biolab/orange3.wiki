@@ -26,10 +26,12 @@ by **Primož Godec**
 
 An educational series of Orange widgets can be used for a demonstration of several key data mining and machine learning procedures in a classroom. The widgets are useful for beginners to understand the inner working of key algorithms in the data mining and for teachers to be able to visually explain various methods. The result of my work as a part of GSoC are three widgets that are part of the Orange Educational Add-on: Interactive *k*-Means widget, Polynomial Classification widget and Gradient Descent widget. 
 
-* [Add-on code](https://github.com/biolab/orange3-educational)
-* [Primož's code](https://github.com/biolab/orange3-educational/commits/master?author=PrimozGodec)
-* [Primož's contribution to core Orange](https://github.com/biolab/orange3/commits/master?author=PrimozGodec)
-* [Documentation](http://orange3-educational.rtfd.io/)
+* [Orange3-Educational add-on](https://github.com/biolab/orange3-educational)
+* [Primož's pull-requests on Orange3-Educational](https://github.com/biolab/orange3-educational/pulls?q=is%3Apr+author%3APrimozGodec)
+* [Primož's pull-requests on Orange](https://github.com/biolab/orange3/pulls?q=is%3Apr+author%3APrimozGodec)
+* [Primož's contribution to Orange3-Educational Add-on](https://github.com/biolab/orange3-educational/commits/master?author=PrimozGodec)
+* [Primož's contribution to Orange](https://github.com/biolab/orange3/commits/master?author=PrimozGodec)
+* [Documentation for Orange3-Educational add-on](http://orange3-educational.rtfd.io/)
 * [Blog: Polynomial Classification](http://blog.biolab.si/2016/08/16/polynomial-classification/)
 * [Blog: Interactive k-Means](http://blog.biolab.si/2016/08/12/interactive-k-means/)
 
@@ -38,24 +40,28 @@ An educational series of Orange widgets can be used for a demonstration of sever
 
 by **Sašo Stanovnik**
 
-This project consolidates the whole Orange data structure architecture and ports it to `pandas`, which provides a stable and mature framework for data storage. It includes an API redesign, a massive amount of refactorings and improvements and the removal of several legacy, unused behaviours. The aim is to make Orange more accessible to users already familiar with `pandas`, while still preserving as much compatibility with the existing Orange interaction as possible and where sensible. The result is a completely functional core Orange, save for undiscovered bugs. Extensive documentation of the changes, a migration guide, and a further work list exist in the Orange wiki.
+This project consolidates the whole Orange data structure architecture and ports it to pandas, which provides a stable and mature framework for data storage. It includes an API redesign, a massive amount of refactorings and improvements and the removal of several legacy, unused behaviours. The aim is to make Orange more accessible to users already familiar with pandas, while still preserving as much compatibility with the existing Orange interaction as possible and where sensible. The result is a completely functional core Orange, save for undiscovered bugs. Extensive documentation of the changes, a migration guide, and a further work list exist in the Orange wiki.
 
-* [Sašo's contribution to core Orange](https://github.com/biolab/orange3/pull/1347)
+* [Sašo's pull-requests on Orange](https://github.com/biolab/orange3/pulls?q=is%3Apr+author%3Asstanovnik)
+* [Sašo's contribution to Orange](https://github.com/biolab/orange3/pull/1347)
 * [Sašo's contribution to Orange3-Text add-on](https://github.com/biolab/orange3-text/pull/97)
-* [Wiki on Pandas Migration](https://github.com/biolab/orange3/wiki/pandas-migration)
-* [Google Sheet work log](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/)
+* [Wiki: Pandas Migration](https://github.com/biolab/orange3/wiki/pandas-migration)
+* [Specification and work log](https://docs.google.com/spreadsheets/d/1yAGeUYut71Imd1c0YGgqp-QgmwtCQZfm9fat_mHvGcQ/)
 
 
 ### Orange Add-on: Text Mining
 
 by **Aliaksei Sukharevich**
 
-The goal of this project iwas to improve the Orange3-Text add-on and make it an even more powerful tool for text mining. During the project Twitter's and Wikipedia's public RESTful services were connected to the add-on. Some of the already existing widgets and modules were redesigned and/or reimplemented (`Preprocess Text`, `TopicModeling`, `Bag Of Words` and `Tf-Idf`). Finally, `Simhash`, `Ngrams` and `POS Tagging` widgets were introduced.
+The goal of this project was to improve the Orange3-Text add-on and make it an even more powerful tool for text mining. During the project Twitter's and Wikipedia's public RESTful services were connected to the add-on. Some of the already existing widgets and modules were redesigned and/or reimplemented (Preprocess Text, Topic Modeling, Bag of Words and Tf-Idf). Finally, Simhash, N-grams and POS Tagging widgets were introduced.
 
-* [Source code for Orange3-Text add-on](https://github.com/biolab/orange3-text)
-* [Alexey's contributions to Orange3-Text add-on](https://github.com/biolab/orange3-text/commits/master?author=s-alexey&since=2016-04-01&till=2016-09-01)
-* [Documentation](http://orange3-text.readthedocs.io/)
-* [Blog on Twitter and Preprocess Text widgets](http://blog.biolab.si/2016/07/05/rehaul-of-text-mining-add-on/)
+* [Orange3-Text add-on](https://github.com/biolab/orange3-text)
+* [Alexey's pull-requests on Orange3-Text add-on](https://github.com/biolab/orange3-text/pulls?q=is%3Apr+author%3As-alexey)
+* [Alexey's pull-requests on Orange](https://github.com/biolab/orange3/pulls?q=is%3Apr+author%3As-alexey)
+* [Alexey's contribution to Orange3-Text add-on](https://github.com/biolab/orange3-text/commits/master?author=s-alexey)
+* [Alexey's contribution to Orange](https://github.com/biolab/orange3/commits/master?author=s-alexey)
+* [Documentation for Orange3-Text add-on](http://orange3-text.readthedocs.io/)
+* [Blog: Rehaul of Text Mining Add-on](http://blog.biolab.si/2016/07/05/rehaul-of-text-mining-add-on/)
 
 
 GSoC 2012
