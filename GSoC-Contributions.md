@@ -48,7 +48,7 @@ An educational series of Orange widgets can be used for a demonstration of sever
 * [Blog: Interactive k-Means](http://blog.biolab.si/2016/08/12/interactive-k-means/)
 
 
-### Porting Orange.data.Table to pandas.DataFrame
+### Porting Table to pandas' DataFrame
 
 by **Sašo Stanovnik**
 
