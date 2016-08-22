@@ -76,6 +76,20 @@ The goal of this project was to improve the Orange3-Text add-on and make it an e
 * [Blog: Rehaul of Text Mining Add-on](http://blog.biolab.si/2016/07/05/rehaul-of-text-mining-add-on/)
 
 
+### Rule induction (CN2)
+
+by **Matevž Kren**
+
+The goal of the project was foremost to implement supervised rule induction algorithms and rule-based classification methods, but also to devise a more general framework of replaceable individual components that users could fine-tune to their needs. The core result of my work is a scripting library, which can be easily extended to implement additional separate-and-conquer algorithms. Also included are two widgets, which showcase  several CN2 induction algorithms by the way of visual programming.
+
+* [Matevž’s pull request on Orange](https://github.com/biolab/orange3/pull/1397)
+* [Matevž’s other contributions to Orange](https://github.com/biolab/orange3/commits/master?author=matevzkren)
+* Documentation: [Reference](http://docs.orange.biolab.si/3/data-mining-library/reference/classification.html#cn2-rule-induction), [Tutorial](http://docs.orange.biolab.si/3/data-mining-library/tutorial/classification.html#rule-induction), [Widget 1](http://docs.orange.biolab.si/3/visual-programming/widgets/classify/cn2ruleinduction.html), [Widget 2](http://docs.orange.biolab.si/3/visual-programming/widgets/classify/cn2ruleviewer.html)
+* [Blog: Rule Induction (Scripting)](http://blog.biolab.si/2016/08/05/rule-induction-part-i-scripting/)
+
+Documentation will be available upon merge and is included in the PR.
+
+
 GSoC 2012
 ---------
 
