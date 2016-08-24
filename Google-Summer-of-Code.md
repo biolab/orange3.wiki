@@ -1,7 +1,7 @@
-GSoC 2016 — Information
-=======================
+Google Summer of Code
+=====================
 
-#### Jump to [ideas](https://github.com/biolab/orange3/wiki/GSoC-2016#project-ideas) below.
+#### Jump straight to [ideas][ideas] below.
 
 * [General information](#gsoc-2016--information)
   * [About Orange](#about-orange)
@@ -20,6 +20,7 @@ GSoC 2016 — Information
   * [Export OWS to Python code][task-export]
 
 <!-- Markdown sans extensions sucks. :/ -->
+
 
 ![Orange - Data mining fruitful & fun!](http://i.imgur.com/GTUSUTJ.png)
 
@@ -143,6 +144,7 @@ To step in contact with us, please use one of the preferred means of communicati
 
 Project ideas
 -------------
+[ideas]: #project-ideas
 
 Listed in no particular order, sometimes vague and incomplete, are some ideas
 for projects that might be interesting to carry out during this year's
