@@ -1,6 +1,9 @@
 These are the student contributions that the Orange project obtained
 through [Google Summer of  Code][GSoC] program through the years.
+If you're looking for next-year's ideas, they're [here][ideas].
+
 [GSoC]: https://summerofcode.withgoogle.com
+[ideas]: https://github.com/biolab/orange3/wiki/Google-Summer-of-Code
 
 <!-- Template for adding new projects:
 
