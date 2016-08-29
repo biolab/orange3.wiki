@@ -92,6 +92,7 @@ If you're set to win with Orange:
   Follow the tutorials on our [blog] and in [documentation].
 * Join the [mailing list]. Talk about what you want to do. If we see you're
   willing to get involved, we are sure to review your proposal more favorably.
+* Review the projects that were [contributed through GSoC] in the previous years.
 * **Fill the [application forms][forms]**.
 
 If you intend to come visit us in person, we share lunch (pizzas or Indian
@@ -101,7 +102,7 @@ food) on Fridays!
 [documentation]: http://orange.biolab.si/docs/
 [dos-donts]: http://google-opensource.blogspot.si/2011/03/dos-and-donts-of-google-summer-of-code.html
 [manual]: https://developers.google.com/open-source/gsoc/resources/manual
-
+[contributed through GSoC]: https://github.com/biolab/orange3/wiki/GSoC-Contributions
 
 
 #### GSoC application resources
