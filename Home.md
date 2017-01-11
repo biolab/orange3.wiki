@@ -22,6 +22,6 @@ Welcome to the orange3 wiki!
 
 ## GSoC 2016
 
-[Information on projects](https://github.com/biolab/orange3/wiki/GSoC-2016)
+[Information and project ideas](https://github.com/biolab/orange3/wiki/Google-Summer-of-Code)
 
-[Contributions](https://github.com/biolab/orange3/wiki/GSoC-Contributions)
+[Past GSoC contributions](https://github.com/biolab/orange3/wiki/GSoC-Contributions)
