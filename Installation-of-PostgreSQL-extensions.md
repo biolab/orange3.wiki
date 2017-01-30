@@ -1,4 +1,4 @@
-The components of Orange intended for work with SQL data require the following extensions on the postgresql server, where the data is stored:
+The components of Orange intended for work with SQL data require the following extensions on the postgresql server (>= 9.5), where the data is stored:
 
 * quantile - http://pgxn.org/dist/quantile
 * tsm_system_time
