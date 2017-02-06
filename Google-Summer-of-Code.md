@@ -221,27 +221,6 @@ separate threads][task-widget-threads] task.
 
 
 
-#### Orange Add-on: Internet of Things
-[task-addon-iot]: #orange-add-on-internet-of-things
-
-> The recent availability of single-board computers allows for collection 
-of large amounts of sensoric and streaming data. With a proper tool for 
-analysis of such data, there is a huge potential of extracting relevant 
-information for further use. 
-
-> This task includes porting Orange to Raspberry Pi and development of widgets 
-for reading data from Raspberry Pi sensors. Furthermore, this task also includes 
-collecting streaming data through network to support reading data from other 
-devices on the network or an online source such as a weather station.
-
-**Intensity:** hard  
-**Extent:** extensive  
-**Severity:** wishlist  
-**Involves:** Python, RPi  
-**Mentors:** [@acopar]
-
-
-
 #### Orange Add-on: Statistics
 [task-addon-stat]: #orange-add-on-statistics
 
@@ -269,7 +248,7 @@ and PyQwt. It eventually proved hard to manage, so we migrated to the current
 basic stack: Python 3, PyQtGraph, NumPy.
 
 > We haven't yet managed to port all the widgets (there's so much to do!),
-and we would really like to see the following widgets from Orange 2: [Nomogram], [Interaction Graph],
+and we would really like to see the following widgets from Orange 2: [Interaction Graph],
 SOM ([self-organizing maps]) with viewer, Reliability (classifier reliability estimation), Ensemble,
 and multiple visualization widgets.
 
@@ -281,7 +260,6 @@ and multiple visualization widgets.
 **Involves:** Orange 2, Cython  
 **Mentors:** [@janezd], [@BlazZupan]
 
-[Nomogram]: http://chem-eng.utoronto.ca/~datamining/dmc/docs/Nomograms.pdf
 [Interaction Graph]: https://www.google.com/search?q=attribute+interactions
 [self-organizing maps]: https://www.google.com/search?q=self-organizing+maps
 
@@ -302,24 +280,6 @@ millions is to start.
 **Severity:** wishlist  
 **Involves:** git-buildpackage, Open Build Service  
 **Mentors:** [@kernc]
-
-
-
-#### Telemetry and automatic bug submission
-[task-telemetry]: #telemetry-and-automatic-bug-submission
-
-> We would like to know _how_ our users use Orange, what widgets they
-use most often; whether they experience any crashes and what are they.
-
-> This task requires engineering of an opt-in telemetry and automatic
-GitHub bug submission solution for when the application eventually
-crashes.
-
-**Intensity:** moderate  
-**Extent:** broad  
-**Severity:** important  
-**Involves:** Qt, web back-end programming, GitHub API  
-**Mentors:** [@kernc], [@VesnaT], [@ales-erjavec]
 
 
 
