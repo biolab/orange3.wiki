@@ -10,8 +10,7 @@ Google Summer of Code
   * [GSoC application resources](#gsoc-application-resources)
   * [Contact](#contact)
 * [Project ideas](#project-ideas)
-  * [Widgets in separate threads][task-widget-threads]
-  * [Modernize/clean/unify widget GUI construction API][task-gui]
+  * [Support for ODBC data sources][task-odbc]
   * [Orange Add-on: Statistics][task-addon-stat]
   * [**Porting Orange 2 widgets to Orange 3**][task-orange2]
   * [Orange package for Debian/Ubuntu GNU/Linux][task-debian]
@@ -174,49 +173,21 @@ To be clear, **your _own_ ideas that complement Orange are _most welcome_**!
 [@acopar]: /acopar
 
 
+#### ODBC sql backend
+[task-odbc]: #odbc-backend
 
-#### Widgets in separate threads
-[task-widget-threads]: #widgets-in-separate-threads
-
-> Widgets in Orange currently run in a single thread. As widgets are 
-conceptually mostly independent, given their inputs, they could frequently 
-appear more responsive by working in parallel (in a real data-flow manner). 
-The objective of this task is to modify Orange so that each widget could run 
-in its own thread or process. The problem is exacerbated by the requirement of 
-Qt GUI widgets (and everything that touches them) to run in the main 
-application thread. The task requires one to navigate around this limitation 
-with as little change as possible to existing widgets' codebase.
-
-**Intensity:** hard  
-**Extent:** limited  
-**Severity:** wishlist  
-**Involves:** Qt, threading  
-**Mentors:** [@kernc], [@ales-erjavec]
-
-
-
-#### Modernize/clean/unify widget GUI construction API
-[task-gui]: #modernizecleanunify-widget-gui-construction-api
-
-> Most Orange widgets rely on [_Orange/widgets/gui.py_][gui] module, which,
-to be honest, shows age and the multitude of developers that worked on it.
-The result is that widgets' windows don't always look uniform, some widgets'
-windows' widgets don't behave as convenience would dictate, some important
-and helpful widgets are unavailable, the API of _gui.py_ functions is not
-uniform, ...
-
-> The task assumes a much nicer _gui2.py_ that still plays reasonably
-well with existing widgets' code and also accounts for [Widgets in
-separate threads][task-widget-threads] task.
-
-[gui]: https://github.com/biolab/orange3/blob/master/Orange/widgets/gui.py
+> Orange can currently connect to PostgreSQL and MSSQL databases. Support for
+alternative databases could be provided via a (well maintained) third party
+python library that supports connections to ODBC data sources. The end result
+should include (beside a working backend) automated tests that run on travis
+and/or appveyor, documentation of the feature, installation guide. Any external
+packages used should be installable on all supported platforms (win, macos, linux)
+via pip and conda.
 
 **Intensity:** moderate  
-**Extent:** extensive  
-**Severity:** important  
-**Involves:** Orange widgets, Qt, software architecture design  
-**Mentors:** [@kernc]
-
+**Extent:** moderate  
+**Involves:** Python, SQL, ODBC  
+**Mentors:** [@astaric]
 
 
 #### Orange Add-on: Statistics
@@ -231,7 +202,6 @@ intervals, standard deviation) to a Data Table.
 
 **Intensity:** moderate  
 **Extent:** extensive  
-**Severity:** wishlist  
 **Involves:** Python, Qt  
 **Mentors:** [@janezd], [@ajdapretnar], [@kernc]  
 
@@ -254,7 +224,6 @@ and multiple visualization widgets.
 
 **Intensity:** hard  
 **Extent:** extensive  
-**Severity:** important  
 **Involves:** Orange 2, Cython  
 **Mentors:** [@janezd], [@BlazZupan]
 
@@ -275,7 +244,6 @@ millions is to start.
 
 **Intensity:** easy  
 **Extent:** limited  
-**Severity:** wishlist  
 **Involves:** git-buildpackage, Open Build Service  
 **Mentors:** [@kernc]
 
@@ -297,6 +265,5 @@ schemes into raw Python code one could further edit and run as Python script.
 
 **Intensity:** hard  
 **Extent:** broad  
-**Severity:** wishlist  
 **Involves:** Python  
 **Mentors:** [@kernc]
