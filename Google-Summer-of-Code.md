@@ -174,7 +174,7 @@ To be clear, **your _own_ ideas that complement Orange are _most welcome_**!
 
 
 #### ODBC sql backend
-[task-odbc]: #odbc-backend
+[task-odbc]: #odbc-sql-backend
 
 > Orange can currently connect to PostgreSQL and MSSQL databases. Support for
 alternative databases could be provided via a (well maintained) third party
