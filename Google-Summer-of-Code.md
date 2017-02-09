@@ -11,6 +11,7 @@ Google Summer of Code
   * [Contact](#contact)
 * [Project ideas](#project-ideas)
   * [Support for ODBC data sources][task-odbc]
+  * [Improved Feature Constructor][feat-constructor]
   * [Orange Add-on: Statistics][task-addon-stat]
   * [**Porting Orange 2 widgets to Orange 3**][task-orange2]
   * [Orange package for Debian/Ubuntu GNU/Linux][task-debian]
@@ -189,6 +190,29 @@ via pip and conda.
 **Involves:** Python, SQL, ODBC  
 **Mentors:** [@astaric]
 
+#### Improved Feature Constructor
+[feat-constructor]: #feat-constructor
+
+> Constructing new features is a crucial task in data mining.
+There is a widget for this in Orange (Feature Constructor), but it has
+some unnecessary limitations and most of all is not very intuitive and easy to use.
+The need for better solutions has already lead to the Create Class widget being introduced,
+which is limited to a more specific case, but does that much better.
+However a good general Feature Constructor is still needed.
+
+> The widget should be redone / extensively improved, with focuses on:
+* the best user experience possible
+* high efficiency and effectiveness
+* compromises between ease of use and advanced features (somehow hidden at first?)
+* very good documentation and _in-widget_ help (probably with some examples etc)
+
+> We would like to see a good first proposal with ideas and suggestions, but expect a lot of coordination
+about design decisions with other developers after that.
+
+**Intensity:** moderate  
+**Extent:** limited  
+**Involves:** Python, QT  
+**Mentors:** [@janezd], [@lanzagar]  
 
 #### Orange Add-on: Statistics
 [task-addon-stat]: #orange-add-on-statistics
@@ -204,8 +228,6 @@ intervals, standard deviation) to a Data Table.
 **Extent:** extensive  
 **Involves:** Python, Qt  
 **Mentors:** [@janezd], [@ajdapretnar], [@kernc]  
-
-
 
 #### Porting Orange 2 widgets to Orange 3
 [task-orange2]: #porting-orange-2-widgets-to-orange-3
@@ -246,8 +268,6 @@ millions is to start.
 **Extent:** limited  
 **Involves:** git-buildpackage, Open Build Service  
 **Mentors:** [@kernc]
-
-
 
 #### Export OWS to Python code
 [task-export]: #export-ows-to-python-code
