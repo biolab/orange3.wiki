@@ -12,11 +12,9 @@ Google Summer of Code
 * [Project ideas](#project-ideas)
   * [Widgets in separate threads][task-widget-threads]
   * [Modernize/clean/unify widget GUI construction API][task-gui]
-  * [Orange Add-on: Internet of Things][task-addon-iot]
   * [Orange Add-on: Statistics][task-addon-stat]
   * [**Porting Orange 2 widgets to Orange 3**][task-orange2]
   * [Orange package for Debian/Ubuntu GNU/Linux][task-debian]
-  * [Telemetry and automatic bug submission][task-telemetry]
   * [Export OWS to Python code][task-export]
 
 <!-- Markdown sans extensions sucks. :/ -->
