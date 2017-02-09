@@ -20,7 +20,7 @@ Welcome to the orange3 wiki!
 
 [Porting Orange2 widgets to Orange3](https://github.com/biolab/orange3/wiki/Porting-Orange2-widgets-to-Orange3)
 
-## GSoC 2016
+## GSoC 2017
 
 [Information and project ideas](https://github.com/biolab/orange3/wiki/Google-Summer-of-Code)
 
