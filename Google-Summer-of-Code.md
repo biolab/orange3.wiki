@@ -84,11 +84,10 @@ Here's the recipe to win:
 If you're set to win with Orange:
 
 * [Brush-up](https://try.github.io/) on your [Git skills](https://help.github.com/articles/good-resources-for-learning-git-and-github/).
-* Download and [try Orange][website]. (If you're on GNU/Linux, please find partly
-  outdated installation instructions somewhere in the Wiki.) Click around. Get a
+* Download and [try Orange][website].Click around. Get a
   feel for what Orange can (and can't) do. Install add-ons (_Options → Add-ons_).
-  Follow the tutorials on our [blog] and in [documentation].
-* Join the [mailing list]. Talk about what you want to do. If we see you're
+  Follow the tutorials on [youtube], our [blog] and in [documentation].
+* Join us on [gitter chat]. Talk about what you want to do. If we see you're
   willing to get involved, we are sure to review your proposal more favorably.
 * Review the projects that were [contributed through GSoC] in the previous years.
 * **Fill the [application forms][forms]**.
@@ -96,6 +95,7 @@ If you're set to win with Orange:
 If you intend to come visit us in person, we share lunch (pizzas or Indian
 food) on Fridays!
 
+[youtube]: https://www.youtube.com/playlist?list=PLmNPvQr9Tf-ZSDLwOzxpvY-HrE0yv-8Fy
 [blog]: http://blog.biolab.si/
 [documentation]: http://orange.biolab.si/docs/
 [dos-donts]: http://google-opensource.blogspot.si/2011/03/dos-and-donts-of-google-summer-of-code.html
@@ -123,21 +123,15 @@ food) on Fridays!
 #### Contact
 Open-source development includes open and transparent communication.
 To step in contact with us, please use one of the preferred means of communication:
-
-* the **[mailing list]** to discuss your GSoC application, proposed ideas,
+* [gitter chat] can be used to say hi, discuss your GSoC application, proposed ideas,
   idea implementation details, ...,
 * [Orange issue tracker][issues] for queries that look like issues (bugs,
   legitimate feature requests),
 * [pull-requests section][pulls] for issues that include patches :+1: that
-  fix them,
-* (please join) [**#orange-dev** IRC channel on Freenode][irc] for low-latency
-  discussions and almost instant feedback (provided we're around),
-* email _info at biolab.si_ for private queries,
-* contact the mentors directly (only if all else fails).
+  fix them
 
 [issues]: https://github.com/biolab/orange3/issues
 [pulls]: https://github.com/biolab/orange3/pulls
-[irc]: https://webchat.freenode.net/?channels=#orange-dev
 
 
 
@@ -150,13 +144,12 @@ for projects that might be interesting to carry out during this year's
 Google Summer of Code program.
 
 If you'd like to discuss a particular implementation of any of these ideas,
-or if you have questions regarding your _own_ idea, please join our
-[mailing list] and don't be shy posing any questions there. :smiley:
+or if you have questions regarding your _own_ idea, please join us on
+[gitter chat] and don't be shy posing any questions there.  :smiley:
 
 To be clear, **your _own_ ideas that complement Orange are _most welcome_**!
 
-
-[mailing list]: https://groups.google.com/forum/#!forum/orange-gsoc
+[gitter chat]: https://gitter.im/biolab/orange3
 
 
 [@kernc]: /kernc
