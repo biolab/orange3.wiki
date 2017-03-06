@@ -14,6 +14,7 @@ scripts/create_changelog.sh
 ```
 
 Manually incorporate these lists into CHANGELOG.md.
+Don't forget to update the links at the end of the file.
 
 Set ISRELEASED flag in setup.py to True.
 
