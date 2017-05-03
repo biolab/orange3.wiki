@@ -71,3 +71,5 @@ twine upload dist/Orange3-3.3.7*
 Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock) which bumps orange version and hash in recipes/meta.yml file. Merging this PR will trigger build of updated packages on conda-forge.
 
 Create a similar pull request on https://github.com/ContinuumIO/anaconda-recipes. When merged, this will update the package in the main conda repository.
+
+Finally, every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
