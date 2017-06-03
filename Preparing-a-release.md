@@ -10,7 +10,7 @@ git checkout master
 git pull
 ````
 
-Collect the lists of enhancements and fixes:
+Collect the lists of enhancements and fixes
 ```
 scripts/create_changelog.sh
 ```
