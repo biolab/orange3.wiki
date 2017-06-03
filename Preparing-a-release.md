@@ -2,19 +2,15 @@ This is a collection on notes made during the release process of 3.3.2 and sligh
 
 First, check open pull requests and decide, which of them should make it to the current release. For those that should make it, nag authors to complete/rebase/test them until they do.
 
-After all changes have been done and accepted, pull the latest master.
+After all changes have been done and accepted, pull the latest stable and master.
 ````
+git checkout stale
+git pull
 git checkout master
 git pull
 ````
 
-To collect the lists of enhancements and fixes, first update your stable branch to match the state of the previous release:
-````
-git checkout stable
-git pull
-````
-
-and then create the list with:
+Collect the lists of enhancements and fixes:
 ```
 scripts/create_changelog.sh
 ```
