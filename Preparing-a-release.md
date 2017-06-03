@@ -1,4 +1,4 @@
-This is a collection on notes made during the release process of 3.3.2. Most of the tasks should be automated. The rest can be used as guide for the following releases.
+This is a collection on notes made during the release process of 3.3.2 and slightly updated when releasing 3.4.3. Most of the tasks should be automated. The rest can be used as guide for the following releases.
 
 First, check open pull requests and decide, which of them should make it to the current release. For those that should make it, nag authors to complete/rebase/test them until they do.
 
