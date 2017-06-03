@@ -8,7 +8,7 @@ git checkout master
 git pull
 ````
 
-To collect the lists of enhancements and fixes, first update your stable branch:
+To collect the lists of enhancements and fixes, first update your stable branch to match the state of the previous release:
 ````
 git checkout stable
 git pull
