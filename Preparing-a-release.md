@@ -8,7 +8,13 @@ git checkout master
 git pull
 ````
 
-Collect the lists of enhancements and fixes
+To collect the lists of enhancements and fixes, first update your stable branch:
+````
+git checkout stable
+git pull
+````
+
+and then create the list with:
 ```
 scripts/create_changelog.sh
 ```
