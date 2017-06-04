@@ -4,7 +4,7 @@ First, check open pull requests and decide, which of them should make it to the 
 
 After all changes have been done and accepted, pull the latest stable and master.
 ````
-git checkout stale
+git checkout stable
 git pull
 git checkout master
 git pull
