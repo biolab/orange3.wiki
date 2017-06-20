@@ -1,4 +1,4 @@
-This is a collection on notes made during the release process of 3.3.2 and slightly updated when releasing 3.4.3. Most of the tasks should be automated. The rest can be used as guide for the following releases.
+This is a collection of notes made during the release process of 3.3.2 and slightly updated when releasing 3.4.3. Most of the tasks should be automated. The rest can be used as guide for the following releases.
 
 First, check open pull requests and decide, which of them should make it to the current release. For those that should make it, nag authors to complete/rebase/test them until they do.
 
@@ -10,6 +10,11 @@ git checkout master
 git pull
 ````
 
+Create a release branch
+```
+git checkout -b release-3.4.4
+```
+
 Collect the lists of enhancements and fixes
 ```
 scripts/create_changelog.sh
@@ -19,23 +24,31 @@ Manually incorporate these lists into CHANGELOG.md.
 Don't forget to update the links at the end of the file.
 
 Set ISRELEASED flag in setup.py to True.
+If you are doing a patch release (updating the third number), update the version as well.
 
 Now commit these changes:
 ````
 git add CHANGELOG.md setup.py
-git commit -m "Release 3.3.7"
+git commit -m "Release 3.4.4"
 ````
 
 Tag commit as new version:
 ```
-git tag 3.3.7
+git tag 3.4.4
 ```
 
-Update setup.py, bump version (3.3.8) and set ISRELEASED to False. Commit the change
+If you are doing a **patch release**, merge the changes onto master, discarding the changes to the setup.py in the process.
+```
+git checkout master
+git merge --no-ff --no-commit 3.4.4
+git checkout HEAD -- setup.py
+git commit
+```
 
+If you are doing a **minor release**, update setup.py, bump version (3.6.0) and set ISRELEASED to False. Commit the change
 ````
 git add setup.py
-git commit -m "Bump version to 3.3.8-dev"
+git commit -m "Bump version to 3.6.0-dev"
 ````
 
 Push changes to master.
@@ -43,13 +56,13 @@ Push changes to master.
 git push upstream master --tags
 ```
 
-After a successful push, update stable branch to the new-released version.
+After a successful push, update stable branch to the newly-released version.
 ```
 git checkout stable
-git merge 3.3.7
+git merge 3.4.4
 ```
 
-Stable branch is also pushed manually to github.
+Branch `stable` is also pushed manually to github.
 ```
 git push upstream stable
 ```
@@ -67,7 +80,7 @@ python setup.py sdist
 And upload the file to pypi using [twine](https://pypi.python.org/pypi/twine)
 
 ```
-twine upload dist/Orange3-3.3.7*
+twine upload dist/Orange3-3.4.4*
 ```
 
 Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock) which bumps orange version and hash in recipes/meta.yml file. Merging this PR will trigger build of updated packages on conda-forge.
