@@ -40,7 +40,7 @@ git tag 3.4.4
 If you are doing a **patch release**, merge the changes onto master, discarding the changes to the setup.py in the process.
 ```
 git checkout master
-git merge --no-ff --no-commit 3.4.4
+git merge --no-ff --no-commit release-3.4.4
 git checkout HEAD -- setup.py
 git commit
 ```
