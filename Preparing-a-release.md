@@ -45,10 +45,11 @@ git checkout HEAD -- setup.py
 git commit
 ```
 
-If you are doing a **minor release**, update setup.py, bump version (3.6.0) and set ISRELEASED to False. Commit the change
+If you are doing a **minor release**, update setup.py, bump version (3.6.0) and set ISRELEASED to False. Commit the change and merge all changes into master. 
 ````
 git add setup.py
 git commit -m "Bump version to 3.6.0-dev"
+git merge release-3.4.4
 ````
 
 Push changes to master.
