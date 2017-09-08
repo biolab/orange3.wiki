@@ -1,5 +1,0 @@
-== Orange CMS ==
-Orange does not use django-cms any more.
-
-== Changing the webpage ==
-To modify the webpage modify the html in biolab/orange-web repository and push the changes to github. Server will eventually notice this and update the webpage.
