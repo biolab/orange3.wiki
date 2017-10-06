@@ -3,7 +3,7 @@ Welcome to the orange3 wiki!
 
 ## Installation Guides
 
-[Installation on Ubuntu 13.04](https://github.com/biolab/orange3/wiki/Installation-on-Ubuntu-13.04)
+[Installation on Ubuntu 16.04 LTS](https://github.com/biolab/orange3/wiki/Installation-on-Ubuntu-16.04-LTS)
 
 [Installation on OSX Yosemite](https://github.com/biolab/orange3/wiki/Installation-on-OSX-Yosemite)
 
