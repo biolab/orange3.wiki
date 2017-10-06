@@ -1,12 +1,12 @@
 Orange 3 is currently in development, so we do not provide binary packages.
 
-Here is what you need to do on a fresh install on Ubuntu 13.04 to get a working orange canvas:
+Here is what you need to do on a fresh install on Ubuntu 16.04 LTS to get a working orange canvas:
 
 Install dependencies:
 ```
   sudo apt-get install git python-virtualenv python-pip
   sudo apt-get install python3-dev python3-numpy python3-scipy
-  sudo apt-get install python3-pyqt4 python-qt4-dev python3-sip-dev libqt4-dev
+  sudo apt-get install python3-pyqt5
 ```
 
 Create and activate a new virtual environment
