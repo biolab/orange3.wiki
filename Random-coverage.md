@@ -11,6 +11,7 @@ Widgets
 
 Random test fails
 -----------------
+```
 ======================================================================
 ERROR: test_pause_continue (Orange.widgets.visualize.tests.test_owmosaic.MosaicVizRankTests)
 ----------------------------------------------------------------------
@@ -21,7 +22,8 @@ Traceback (most recent call last):
     raise TimeoutError()
 TimeoutError
 ----------------------------------------------------------------------
-
+```
+```
 ======================================================================
 ERROR: test_subset_data (Orange.widgets.visualize.tests.test_owmosaic.MosaicVizRankTests)
 ----------------------------------------------------------------------
@@ -42,5 +44,6 @@ Traceback (most recent call last):
     self.metas = source.metas[row_indices]
 IndexError: boolean index did not match indexed array along dimension 0; dimension is 2201 but corresponding boolean dimension is 230946832
 ----------------------------------------------------------------------
+```
 
 
