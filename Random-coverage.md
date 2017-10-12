@@ -46,4 +46,7 @@ IndexError: boolean index did not match indexed array along dimension 0; dimensi
 ----------------------------------------------------------------------
 ```
 
-
+```
+test_send_report (Orange.widgets.visualize.tests.test_owscatterplot.TestOWScatterPlot) ... *** Error in `/home/travis/virtualenv/python3.4.6/bin/python': double free or corruption (fasttop): 0x000000000e29fbe0 ***
+Aborted (core dumped)
+```
