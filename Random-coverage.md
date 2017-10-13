@@ -55,6 +55,7 @@ Aborted (core dumped)
 Random timeouts
 ---------------
 
+```
 ======================================================================
 ERROR: test_pause_continue (Orange.widgets.visualize.tests.test_owmosaic.MosaicVizRankTests)
 ----------------------------------------------------------------------
@@ -65,3 +66,4 @@ Traceback (most recent call last):
     raise TimeoutError()
 TimeoutError
 ----------------------------------------------------------------------
+```
