@@ -51,6 +51,9 @@ test_send_report (Orange.widgets.visualize.tests.test_owscatterplot.TestOWScatte
 Aborted (core dumped)
 ```
 
+```
+test_features_and_no_data (Orange.widgets.visualize.tests.test_owscatterplot.TestOWScatterPlot) ... Command exited with code -1073741819
+```
 
 Random timeouts
 ---------------
