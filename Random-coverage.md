@@ -23,6 +23,7 @@ Traceback (most recent call last):
 TimeoutError
 ----------------------------------------------------------------------
 ```
+
 ```
 ======================================================================
 ERROR: test_subset_data (Orange.widgets.visualize.tests.test_owmosaic.MosaicVizRankTests)
@@ -70,3 +71,4 @@ Traceback (most recent call last):
 TimeoutError
 ----------------------------------------------------------------------
 ```
++1 for the above
