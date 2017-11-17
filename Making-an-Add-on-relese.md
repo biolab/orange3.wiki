@@ -4,7 +4,7 @@
 
 3. Test release with installing `dist/<filename>.tar.gz`:
 
-    pip install <path to the addon>/dist/<filenam>.tar.gz
+        pip install <path to the addon>/dist/<filenam>.tar.gz
 
 3. Make a PyPI and PyPI Test account if you do not have them yet and ask administrator for permission to upload on PyPI.
 
