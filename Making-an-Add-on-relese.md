@@ -2,9 +2,13 @@
 
 2. Run `python setup.py sdist` from a package directory.
 
+3. Test release with installing `dist/<filename>.tar.gz`:
+
+    pip install <path to the addon>/dist/<filenam>.tar.gz
+
 3. Make a PyPI and PyPI Test account if you do not have them yet and ask administrator for permission to upload on PyPI.
 
-5. Make suer that you have your usernames and passwords for PyPI stored in `~/.pypirc` file which should look like this:
+5. Make sure that you have your usernames and passwords for PyPI stored in `~/.pypirc` file which should look like this:
 
        [distutils]
        index-servers=
