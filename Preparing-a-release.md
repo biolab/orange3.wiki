@@ -1,4 +1,4 @@
-This is a collection of notes made during the release process of 3.3.2 and slightly updated when releasing 3.4.3. Most of the tasks should be automated. The rest can be used as guide for the following releases.
+This is a collection of notes made during the release process of 3.3.2 and slightly updated when releasing 3.7.1. Most of the tasks should be automated. The rest can be used as a guide for the following releases.
 
 First, check open pull requests and decide, which of them should make it to the current release. For those that should make it, nag authors to complete/rebase/test them until they do.
 
@@ -10,10 +10,23 @@ git checkout master
 git pull
 ````
 
+If you are doing a **patch** release, you first have to check out the latest released version. If you are doing a **minor** released, skip this step.
+```
+git checkout 3.7.0
+```
+
 Create a release branch
 ```
-git checkout -b release-3.4.4
+git checkout -b release-3.7.1
 ```
+
+For **patch** releases, all required changes that should make it into a release should be manually cherry-picked. For **minor** releases this step should be skipped.
+```
+git cherry-pick -m 1 <hash>
+```
+
+Set ISRELEASED flag in setup.py to True.
+If you are doing a patch release (updating the third number), update the version as well.
 
 Collect the lists of enhancements and fixes
 ```
@@ -22,9 +35,6 @@ scripts/create_changelog.sh
 
 Manually incorporate these lists into CHANGELOG.md.
 Don't forget to update the links at the end of the file.
-
-Set ISRELEASED flag in setup.py to True.
-If you are doing a patch release (updating the third number), update the version as well.
 
 Now commit these changes:
 ````
