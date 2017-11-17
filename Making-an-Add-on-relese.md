@@ -24,7 +24,7 @@
        username: <your username>
        password: <your password>
    
-4. Install Twine: `pip install twine`
+4. Install Twine: `pip install twine` if you do not have it installed yet.
 
 5. Make a test release:
 
