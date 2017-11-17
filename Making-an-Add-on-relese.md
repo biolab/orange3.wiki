@@ -35,11 +35,12 @@
 6. Make a release:
    `twine upload dist/<latest tar.gz>`
 
-7. Make new tag on Github:
+7. Make new tag on the Github:
 
        git add setup.py
        git commit -m "..."
+       git push upstream master
        git tag <release number>
-       git push --tags
+       git push upstream --tags
    
 
