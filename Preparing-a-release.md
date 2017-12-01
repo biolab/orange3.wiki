@@ -59,7 +59,7 @@ If you are doing a **minor release**, update setup.py, bump version (3.6.0) and 
 ````
 git add setup.py
 git commit -m "Bump version to 3.6.0-dev"
-cit checkout master
+git checkout master
 git merge release-3.4.4
 ````
 
