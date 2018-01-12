@@ -1,14 +1,8 @@
-1. Change a version in a `setup.py`
+## If making release for first time
 
-2. Run `python setup.py sdist` from a package directory.
+1. Make a PyPI and PyPI Test account if you do not have them yet and ask administrator for permission to upload on PyPI.
 
-3. Test release with installing `dist/<filename>.tar.gz`:
-
-        pip install <path to the addon>/dist/<filenam>.tar.gz
-
-3. Make a PyPI and PyPI Test account if you do not have them yet and ask administrator for permission to upload on PyPI.
-
-5. Make sure that you have your usernames and passwords for PyPI stored in `~/.pypirc` file which should look like this:
+2. Make sure that you have your usernames and passwords for PyPI stored in `~/.pypirc` file which should look like this:
 
        [distutils]
        index-servers=
@@ -24,18 +18,31 @@
        username: <your username>
        password: <your password>
    
-4. Install Twine: `pip install twine` if you do not have it installed yet.
+3. Install Twine: `pip install twine` if you do not have it installed yet.
 
-5. Make a test release:
+## Release making
 
-    - `twine upload --repository testpypi dist/<latest tar.gz>`
+1. Change a version in a `setup.py`
 
-    - Install add-on and test it: `pip install --index-url https://test.pypi.org/simple/ <addon-name>`
+2. Build a documentation
 
-6. Make a release:
+       cd doc
+       make htmlhelp
+       cd ..
+
+3. Run 
+
+        python setup.py sdist
+        python setup.py bdist-wheel
+
+4. Test release with installing `dist/<filename>.tar.gz`:
+
+        pip install <path to the addon>/dist/<filenam>.tar.gz
+
+5. Make a release:
    `twine upload dist/<latest tar.gz>`
 
-7. Make new tag on the Github:
+6. Make new tag on the Github:
 
        git add setup.py
        git commit -m "..."
