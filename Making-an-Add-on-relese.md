@@ -33,7 +33,7 @@
 3. Run 
 
         python setup.py sdist
-        python setup.py bdist-wheel
+        python setup.py bdist_wheel
 
 4. Test release with installing `dist/<filename>.tar.gz`:
 
