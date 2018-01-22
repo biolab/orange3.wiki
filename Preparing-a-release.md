@@ -99,7 +99,7 @@ Create a pull request on [orange3-feedstock](https://github.com/conda-forge/oran
 
 Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
 
-The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0)
+The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push.
 
 Built installers are kept as build artefacts on appveyor/travis. For windows installers, click the little green checkbox in commits page on github to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). I am sure macos are also uploaded somewhere, but I do not know where since I usually build the installer on my own computer. **Installers built this way are not signed yet**
 
