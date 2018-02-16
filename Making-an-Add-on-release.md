@@ -45,7 +45,7 @@
 6. Make new tag on the Github:
 
        git add setup.py
-       git commit -m "..."
+       git commit -m "Release <release number>"
        git push upstream master
        git tag <release number>
        git push upstream --tags
