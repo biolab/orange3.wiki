@@ -1,8 +1,8 @@
 ## If making release for the first time
 
-1. Make a PyPI and PyPI Test account if you do not have them yet and ask administrator for permission to upload on PyPI.
+1. Make a PyPI and PyPI Test account if you do not have them yet and ask an administrator for permission to upload on PyPI.
 
-2. Make sure that you have your usernames and passwords for PyPI stored in `~/.pypirc` file which should look like this:
+2. Make sure that you have your usernames and passwords for PyPI stored in the `~/.pypirc` file which should look like this:
 
        [distutils]
        index-servers=
@@ -49,5 +49,7 @@
        git push upstream master
        git tag <release number>
        git push upstream --tags
+
+7. For add-ons available at conda-forge: Make a pull request on the appropriate conda-forge repository.
    
 
