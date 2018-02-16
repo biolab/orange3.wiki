@@ -1,4 +1,4 @@
-## If making release for first time
+## If making release for the first time
 
 1. Make a PyPI and PyPI Test account if you do not have them yet and ask administrator for permission to upload on PyPI.
 
