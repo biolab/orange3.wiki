@@ -95,7 +95,12 @@ And upload the file to pypi using [twine](https://pypi.python.org/pypi/twine)
 twine upload dist/Orange3-3.4.4*
 ```
 
-Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock) which bumps orange version and hash in recipes/meta.yml file. Merging this PR will trigger build of updated packages on conda-forge.
+Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock) which bumps orange version and hash in recipes/meta.yml file. You can download the archive and get its hash with
+```
+wget https://github.com/biolab/orange3/archive/3.8.0.tar.gz
+openssl sha256 3.8.0.tar.gz
+```
+Merging this PR will trigger build of updated packages on conda-forge.
 
 Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
 
