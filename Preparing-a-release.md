@@ -83,7 +83,7 @@ So far so good.
 
 Trigger the build of OSX and windows wheels by updating the version in the master branch of the https://github.com/ales-erjavec/orange3-wheels repository. In about 10 minutes, the built files will appear on https://anaconda.org/ales-erjavec/orange3/files
 
-Download the OSX and windows wheels (9 files) to dist dir inside your repository. Add a source distribution by running
+Download the OSX and windows wheels (9 files) to dist dir inside your repository. Add a source distribution by running the following in a clean working directory (also make sure setuptools-git is not installed)
 
 ```
 python setup.py sdist
