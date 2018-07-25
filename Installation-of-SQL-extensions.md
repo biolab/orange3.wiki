@@ -1,3 +1,7 @@
+SQL Table widget supports PostgreSQL and MSSQL databases.
+
+# PostgreSQL
+
 The components of Orange intended for work with SQL data **require** the following extensions **on the PostgreSQL server (>= 9.5)**, where the data is stored:
 
 * quantile - http://pgxn.org/dist/quantile
@@ -22,3 +26,22 @@ The components of Orange intended for work with SQL data **require** the followi
     make install
     psql dbname -c 'CREATE EXTENSION tsm_system_time;'
     ```
+
+# MSSQL
+
+Install pymssql module.
+
+`pip install pymssql`
+
+If using Python3.6, you might have issues with availability of wheels. You would need [FreeTDS](http://pymssql.org/en/stable/freetds.html).
+
+On OSX:
+
+`brew install freetds`
+
+If the fatal error: `'sqlfront.h' file not found` persists install pymssql from git:
+
+`pip install Cython`
+`pip install git+https://github.com/pymssql/pymssql.git`
+
+
