@@ -33,15 +33,19 @@ Install pymssql module.
 
 `pip install pymssql`
 
-If using Python3.6, you might have issues with availability of wheels. You would need [FreeTDS](http://pymssql.org/en/stable/freetds.html).
+If using Python3.6, you might have issues with availability of wheels.
 
-On OSX:
+Or run into `fatal error: 'sqlfront.h' file not found` 
 
-`brew install freetds`
+You would need [FreeTDS](http://pymssql.org/en/stable/freetds.html) which you can install:
 
-If the fatal error: `'sqlfront.h' file not found` persists install pymssql from git:
+* On Debian-based systems: `apt install freetds-dev`
+* On OSX: `brew install freetds`
+
+If the error persists install pymssql from git:
 
 `pip install Cython`
+
 `pip install git+https://github.com/pymssql/pymssql.git`
 
 
