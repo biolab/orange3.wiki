@@ -19,7 +19,9 @@ Welcome to the orange3 wiki!
 ## Development Guides
 
 [Porting Orange2 widgets to Orange3](https://github.com/biolab/orange3/wiki/Porting-Orange2-widgets-to-Orange3)
+
 [Preparing a release](https://github.com/biolab/orange3/wiki/Preparing-a-release)
+
 [Preparing an add-on release](https://github.com/biolab/orange3/wiki/Preparing-an-Add-on-release)
 
 ## GSoC 2017
