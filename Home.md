@@ -24,6 +24,17 @@ Welcome to the orange3 wiki!
 
 [Preparing an add-on release](https://github.com/biolab/orange3/wiki/Preparing-an-Add-on-release)
 
+[Add-on Development](https://github.com/biolab/orange3/wiki/Add-Ons)
+
+[Building documentation for add-ons](https://github.com/biolab/orange3/wiki/Building-documentation-for-add-ons)
+
+[Building dmg for Specific Release on OSX-10.6](https://github.com/biolab/orange3/wiki/Building-dmg-for-specific-release-on-OSX-10.6)
+
+***
+
+[Pandas Migration](https://github.com/biolab/orange3/wiki/Pandas-Migration)
+
+
 ## GSoC 2017
 
 [Information and project ideas](https://github.com/biolab/orange3/wiki/Google-Summer-of-Code)
