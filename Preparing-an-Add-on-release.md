@@ -52,4 +52,42 @@
 
 7. For add-ons available at conda-forge: Make a pull request on the appropriate conda-forge repository.
    
+## Release for Orange3-Text
 
+1. Set `IS_RELEASED = True` in `setup.py`.
+
+2. Build a documentation
+
+       cd doc
+       make htmlhelp
+       cd ..
+
+3. Run 
+
+        python setup.py sdist
+        python setup.py bdist_wheel
+
+4. Test release with installing `dist/<filename>.tar.gz`:
+
+        pip install <path to the addon>/dist/<filenam>.tar.gz
+
+5. Make a release:
+   `twine upload dist/<latest tar.gz>`
+
+6. Make new tag on the Github:
+
+       git add setup.py
+       git commit -m "Release <release number>"
+       git push upstream master
+       git tag <release number>
+       git push upstream --tags
+
+7. Set `IS_RELEASED = False` and update version (to dev) in `setup.py`.
+
+8. Set `setup.py` to dev version:
+
+       git add setup.py
+       git commit -m "Bump version to <development version>"
+       git push upstream master
+
+9. For add-ons available at conda-forge: Make a pull request on the appropriate conda-forge repository.
