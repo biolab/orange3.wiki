@@ -108,11 +108,10 @@ The last and probably the most complicated step is building the installers for w
 
 Built installers are kept as build artefacts on appveyor/travis. For windows installers, click the little green checkbox in commits page on github to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). I am sure macos are also uploaded somewhere, but I do not know where since I usually build the installer on my own computer. **Installers built this way are not signed yet**
 
-To create a signed installer for macos, run `scripts/macos/sign-app.sh` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec and @astaric have the UL FRI certificate). To sign windows installer, run (in PowerShell) something like
+To create a signed installer for macos, run `scripts/macos/sign-app.sh` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, and @astaric have the UL FRI certificate). To sign windows installer, run (in PowerShell) something like
 ```
 & "C:\Program Files (x86)\Windows Kits\8.0\bin\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.verisign.com/scripts/timstamp.dll Orange3-3.8.0-*
 ```
-on a computer with appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
+on a computer with appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
 
 When installers are built and signed, they need to be uploaded to orange.biolab.si and put to folder /srv/download/. When everything is there, modify filenames.set (in the same folder) to point to the new installers.
-
