@@ -15,7 +15,6 @@ Per canvas session, a json with the following information is generated:
 * Orange version
 * operating system
 * widget addition events, each entailing:
-  * time since application start
   * widget name
   * type of addition:
     * quick menu
