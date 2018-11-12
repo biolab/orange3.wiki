@@ -1,4 +1,4 @@
-Usage statistics tracking in Orange is an optional feature that can be toggled at any time in the 'Error reporting' pane of the preferences menu.
+Usage statistics tracking (introduced in 3.17.0) in Orange is an optional feature that can be toggled at any time in the 'Error reporting' pane of the preferences menu.
 
 Upon first start, a popup will ask the user if they wish to share anonymous usage statistics.
 
