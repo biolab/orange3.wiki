@@ -11,6 +11,6 @@ Example: Install Orange for all users at %INSTALLPATH%
 ```
 Orange3-3.18.0-Miniconda-x86_64.exe /S /AllUsers /D=%INSTALLPATH%
 ```
-During the installation Miniconda will also be installed if not already present on the system. I will be installed with the same context (all users or current user) to its default installation path, without adding itself to %PATH% and it will not register as a system python.
+During the installation Miniconda will also be installed if not already present on the system. It will be installed with the same context (all users or current user) to its default installation path, without adding itself to %PATH% and it will not register as a system python.
 
 For better control over Miniconda installation it is advised to [install it first](https://docs.anaconda.com/anaconda/install/silent-mode/).
