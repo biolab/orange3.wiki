@@ -11,6 +11,7 @@ Welcome to the orange3 wiki!
 
 [Installation on Fedora 23](https://github.com/biolab/orange3/wiki/Installation-on-fedora-23)
 
+[Unattended Installation on Windows](https://github.com/biolab/orange3/wiki/Unattended-Installation-on-Windows)
 ***
 
 [Installation of SQL extensions](https://github.com/biolab/orange3/wiki/Installation-of-SQL-extensions)
