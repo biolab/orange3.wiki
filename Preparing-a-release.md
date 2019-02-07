@@ -100,18 +100,18 @@ Create a pull request on [orange3-feedstock](https://github.com/conda-forge/oran
 wget https://github.com/biolab/orange3/archive/3.8.0.tar.gz
 openssl sha256 3.8.0.tar.gz
 ```
-Merging this PR will trigger build of updated packages on conda-forge.
+Merging this PR will trigger a build of updated packages on conda-forge.
 
 Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
 
 The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push.
 
-Built installers are kept as build artefacts on appveyor/travis. For windows installers, click the little green checkbox in commits page on github to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). I am sure macos are also uploaded somewhere, but I do not know where since I usually build the installer on my own computer. **Installers built this way are not signed yet**
+Built installers are kept as build artefacts on appveyor/travis. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installer for MacOS can be found at the bottom ob job log (Travis build). You need to expand the log that says something like this `$ echo $(curl -fS --upload-file orange3/dist/Orange3-*.dmg https://transfer.sh/`. There is a download link for unsigned installers. 
 
-To create a signed installer for macos, run `scripts/macos/sign-app.sh` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, and @astaric have the UL FRI certificate). To sign windows installer, run (in PowerShell) something like
+To sign the installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). To sign windows installer, run (in PowerShell) something like
 ```
 & "C:\Program Files (x86)\Windows Kits\8.0\bin\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.verisign.com/scripts/timstamp.dll Orange3-3.8.0-*
 ```
-on a computer with appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
+on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
 
 When installers are built and signed, they need to be uploaded to orange.biolab.si and put to folder /srv/download/. When everything is there, modify filenames.set (in the same folder) to point to the new installers.
