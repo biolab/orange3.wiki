@@ -112,6 +112,6 @@ To sign the installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a 
 ```
 & "C:\Program Files (x86)\Windows Kits\8.0\bin\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.verisign.com/scripts/timstamp.dll Orange3-3.8.0-*
 ```
-on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
+on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, @primozgodec, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
 
 When installers are built and signed, they need to be uploaded to biolab.si and put to folder /srv/download/. When everything is there, modify filenames.set (in the same folder) to point to the new installers.
