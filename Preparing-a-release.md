@@ -2,6 +2,8 @@ This is a collection of notes made during the release process of 3.3.2 and sligh
 
 First, check open pull requests and decide, which of them should make it to the current release. Assign them to the current milestone (3.11). Now check all pull requests/issues in current milestone. If any of them are not ready yet, move them to the next milestone (3.12). For those that remain, nag authors to complete/rebase/test them until they do.
 
+**Final check.** Try building installers for orange3/master by making a new branch at https://github.com/ales-erjavec/orange3-installers. We had problems with forgotten dependencies before. Make sure that the tests for the new branch pass.
+
 After all changes have been done and accepted, pull the latest stable and master.
 ````
 git checkout stable
