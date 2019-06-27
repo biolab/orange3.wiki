@@ -106,7 +106,7 @@ Merging this PR will trigger a build of updated packages on conda-forge.
 
 Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
 
-The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push.
+The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally remove `1` beside `BUILD_LOCAL` flag in .travis.yml/appveyor.yml.
 
 Built installers are kept as build artefacts on appveyor/travis. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installer for MacOS can be found at the bottom ob job log (Travis build). You need to expand the log that says something like this `$ echo $(curl -fS --upload-file orange3/dist/Orange3-*.dmg https://transfer.sh/`. There is a download link for unsigned installers. 
 
