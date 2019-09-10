@@ -117,3 +117,5 @@ To sign the installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a 
 on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
 
 When installers are built and signed, they need to be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. When everything is there, modify filenames.set (in the same folder) to point to the new installers.
+
+Open an issue at AnacondaRecipes repository https://github.com/AnacondaRecipes/orange3-feedstock/pulls where you tell maintainers that new version of Orange is available and is already at conda-forge (you do not need to do any changes since they take the recipe from conda-forge - just let them know). They will then update a version of orange at Anaconda (default) channel. It will also make a new version available at Anaconda navigator.
