@@ -1,16 +1,54 @@
-Usage statistics tracking (introduced in 3.17.0) in Orange is an optional feature that can be toggled at any time in the 'Error reporting' pane of the preferences menu.
+Usage statistics tracking (introduced in 3.17.0) is an optional feature that can be toggled at any time in the Reporting pane of the preferences menu.
 
-Upon first start, a popup will ask the user if they wish to share anonymous usage statistics.
+Upon first start, a popup asks the user if they wish to share anonymous usage statistics.
 
 ## Why?
 
-In order to be able to better understand how people use Orange, an optional and transparent anonymous statistics tracking module was implemented.
+For research purposes, to adjust the smart widget suggestions system, and to generally better understand how people use Orange, an optional and transparent anonymous statistics tracking module was implemented. 
 
-The information collected is used to adjust the smart widget suggestions system.
+All or part of the collected statistics may be released as part of an open data mining workflow dataset in the future.
 
-## Data Collection Format
+The system is also used to adjust the smart widget suggestions system.
 
-Per canvas session, a json with the following information is generated:
+## How?
+
+Per canvas session, a JSON with the following information is generated:
+* date
+* Orange version
+* operating system
+* randomly generated unique user ID
+* a sequence of Actions, each entailing:
+  * action type
+  * a sequence of Events (widget add/remove, link add/remove)
+  * (metadata)
+
+The following **Action** types are defined, with metadata they carry in brackets:
+Unclassified  
+ToolboxClick  
+ToolboxDrag  
+QuickMenu (query)  
+ExtendFromSink (query, extended widget)  
+ExtendFromSource (query, extended widget)  
+InsertDrag (originally linked widgets)  
+InsertMenu (query, originally linked widgets)  
+Undo  
+Redo  
+Duplicate  
+Load
+
+The following **Event** types are defined:  
+NodeAdd  
+NodeRemove  
+LinkAdd  
+LinkRemove
+
+Each widget is assigned an ID in the NodeAdd event, which is later referred to by Events and Actions. Additionally, a link event defines which widget signals are linked.
+
+## Version 3.17.0 – 3.23.1
+
+### Data Collection Format
+
+Per canvas session, a JSON with the following information is generated:
 * date
 * Orange version
 * operating system
@@ -22,6 +60,3 @@ Per canvas session, a json with the following information is generated:
     * toolbox drag
     * drag from other widget
   * (if dragged from other widget, other widget name)
-
-## Running the Server
-https://gitlab.fri.uni-lj.si/irgolic/orange-ux-system/
