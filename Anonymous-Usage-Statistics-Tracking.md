@@ -16,6 +16,7 @@ Per canvas session, a JSON with the following information is generated:
 * date
 * Orange version
 * operating system
+* anaconda (boolean)
 * randomly generated unique user ID
 * a sequence of Actions, each entailing:
   * action type
