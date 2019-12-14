@@ -45,6 +45,9 @@ LinkRemove
 
 Each widget is assigned an ID in the NodeAdd event, which is later referred to by Events and Actions. Additionally, a link event defines which widget signals are linked.
 
+
+Additionally, the UUID is included in the useragent string, relevant when Orange checks the latest version and pulls the notification feed.
+
 ## Version 3.17.0 – 3.23.1
 
 ### Data Collection Format
