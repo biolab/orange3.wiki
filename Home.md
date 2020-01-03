@@ -18,6 +18,7 @@ Welcome to the orange3 wiki!
 
 
 ## Development Guides
+[Notarization Workflow](https://github.com/biolab/orange3/wiki/Notarization-Workflow)
 
 [Porting Orange2 widgets to Orange3](https://github.com/biolab/orange3/wiki/Porting-Orange2-widgets-to-Orange3)
 
