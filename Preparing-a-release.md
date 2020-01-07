@@ -118,4 +118,6 @@ on a computer with the appropriate certificate installed (I use x-lbi VM for thi
 
 When installers are built and signed, they need to be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. When everything is there, modify `filenames.set` (in the same folder) to point to the new installers. Afterwards also modify `versions.json` so that the webpage will show the latest version.
 
+Then, log into `biolab.si` and also modify `/srv/download/filenames.set` there. The version on this server are the ones returned by Orange's query for updates on https://orange.biolab.si/version/ . After update, make sure that the correct version is returned.
+
 Open an issue at AnacondaRecipes repository https://github.com/AnacondaRecipes/orange3-feedstock/pulls where you tell maintainers that new version of Orange is available and is already at conda-forge (you do not need to do any changes since they take the recipe from conda-forge - just let them know). They will then update a version of orange at Anaconda (default) channel. It will also make a new version available at Anaconda navigator.
