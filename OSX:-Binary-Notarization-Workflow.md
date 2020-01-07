@@ -3,7 +3,7 @@
 Requirements:
 
 - Have Developer ID cerfiticate in you keychain
-- Have xcode installed
+- Have xcode installed (only command line tools are not enough)
 - Find *Orange apple ID* and *APP-SPECIFIC-PASSWORD* in our 1Password manager. 
 
 Run:
