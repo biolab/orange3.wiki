@@ -110,7 +110,9 @@ The last and probably the most complicated step is building the installers for w
 
 Built installers are kept as build artefacts on appveyor/travis. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installer for MacOS can be found at the bottom ob job log (Travis build). You need to expand the log that says something like this `$ echo $(curl -fS --upload-file orange3/dist/Orange3-*.dmg https://transfer.sh/`. There is a download link for unsigned installers. 
 
-To sign the installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). To sign windows installer, run (in PowerShell) something like
+To sign the OSX installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
+
+To sign windows installer, run (in PowerShell) something like
 ```
 & "C:\Program Files (x86)\Windows Kits\8.0\bin\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.verisign.com/scripts/timstamp.dll Orange3-3.8.0-*
 ```
