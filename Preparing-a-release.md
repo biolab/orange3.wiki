@@ -1,3 +1,7 @@
+Note: In Orange 3.23 and 3.24, the default value for checking updates is `False`. Upon release of 3.25, add a notification to https://github.com/biolab/orange-notification-feed, similar to `10012019-updateNag323.yml`, informing 3.24 users that 3.25 is available. Delete this note afterwards.
+
+---
+
 This is a collection of notes made during the release process of 3.3.2 and slightly updated when releasing 3.7.1. Most of the tasks should be automated. The rest can be used as a guide for the following releases.
 
 First, check open pull requests and decide, which of them should make it to the current release. Assign them to the current milestone (3.11). Now check all pull requests/issues in current milestone. If any of them are not ready yet, move them to the next milestone (3.12). For those that remain, nag authors to complete/rebase/test them until they do.
