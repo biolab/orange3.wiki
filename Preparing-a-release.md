@@ -124,7 +124,7 @@ on a computer with the appropriate certificate installed (I use x-lbi VM for thi
 
 When installers are built and signed, they need to be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/.
 
-Then, log into `biolab.si` and modify `/srv/download/filenames.set` there. The version on this server is the ones returned by Orange's query for updates on https://orange.biolab.si/version/ . After the update, make sure that the correct version is returned.
+Then, log into `biolab.si` and edit `/srv/version/orange.txt` and set the current version. This is the version returned by Orange's query for updates to https://orange.biolab.si/version/ (verify that the correct version is returned).
 
 To update installers on the website make a pull request to https://github.com/biolab/orange-hugo where you change the Orange version in config.toml.
 
