@@ -122,9 +122,7 @@ To sign windows installer, run (in PowerShell) something like
 ```
 on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, @primozgodec, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
 
-When installers are built and signed, they need to be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/.
-
-Then, log into `biolab.si` and edit `/srv/version/orange.txt` and set the current version. This is the version returned by Orange's query for updates to https://orange.biolab.si/version/ (verify that the correct version is returned).
+When installers are built and signed, they need to be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. Then, log into `ssh.download.biolab.si` and edit `/srv/version/orange.txt` and set the current version. Verify that https://orange.biolab.si/version/ now returns the new version.
 
 To update installers on the website make a pull request to https://github.com/biolab/orange-hugo where you change the Orange version in config.toml.
 
