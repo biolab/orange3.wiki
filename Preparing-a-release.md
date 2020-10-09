@@ -108,7 +108,7 @@ Every once in a while, you might consider publishing the [release on GitHub](htt
 
 The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally remove `1` beside `BUILD_LOCAL` flag in .travis.yml/appveyor.yml.
 
-Built installers are kept as build artefacts on appveyor/Travis. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installers for macOS are in Github Actions build log under `1 artifact produced`.
+Built installers are kept as build artefacts on appveyor/actions. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installers for macOS are in Github Actions build log under `1 artifact produced`.
 
 To sign the OSX installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
 
