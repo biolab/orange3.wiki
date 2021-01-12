@@ -40,7 +40,7 @@
         pip install <path to the addon>/dist/<filenam>.tar.gz
 
 5. Make a release:
-   `twine upload dist/<latest tar.gz>`
+   `twine upload dist/<latest tar.gz> dist/<latest .whl>`
 
 6. Make a new tag on the Github:
 
