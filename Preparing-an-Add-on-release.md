@@ -54,6 +54,15 @@
    
 ## Release for Orange3-Text
 
+1. Update stable and master from upstream:
+   
+   ```
+   git checkout master
+   git pull upstream master
+   git checkout stable
+   git pull upstream stable
+   ```
+
 1. Set `IS_RELEASED = True` in `setup.py`.
 
 2. Build a documentation
@@ -92,6 +101,7 @@
 
        git checkout stable
        git merge <release number>
+       git push upstream stable
        git checkout master
 
 9. Set `IS_RELEASED = False` and update version (to dev) in `setup.py`.
