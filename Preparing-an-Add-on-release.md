@@ -27,7 +27,7 @@
 2. Build a documentation
 
        cd doc
-       make htmlhelp
+       make html
        cd ..
 
 3. Run 
