@@ -110,7 +110,7 @@ The last and probably the most complicated step is building the installers for w
 
 Built installers are kept as build artefacts on appveyor/azure. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installers for macOS are in Github Actions build log under `1 artifact produced`.
 
-To sign the OSX installer, run `scripts/macos/sign-dmg.sh <path to installer>` on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
+To sign the OSX installer, run `scripts/macos/sign-dmg.sh <path to installer>` (the script is in the orange3-installers repository) on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
 
 To sign windows installer, run (in PowerShell) something like
 ```
