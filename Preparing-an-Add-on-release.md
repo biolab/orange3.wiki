@@ -22,6 +22,8 @@
 
 ## Release making
 
+0. Check that your directory is clean, without any extra files.
+
 1. Change a version in a `setup.py`
 
 2. Build a documentation
@@ -46,9 +48,9 @@
 
        git add setup.py
        git commit -m "Release <release number>"
-       git push upstream master
+       git push <upstream> master
        git tag <release number>
-       git push upstream --tags
+       git push <upstream> --tags
 
 7. For add-ons available at conda-forge: Make a pull request on the appropriate conda-forge repository.
    
