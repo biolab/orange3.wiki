@@ -22,7 +22,7 @@
 
 ## Release making
 
-0. Check that your directory is clean, without any extra files.
+0. Check that your directory is clean, without any extra files. Also, clean your build directory (`python setup.py clean --all`).
 
 1. Change a version in a `setup.py`
 
