@@ -101,6 +101,7 @@ Create a pull request on [orange3-feedstock](https://github.com/conda-forge/oran
 - Open an issue with `@conda-forge-admin, update version` in the title section
 - Wait an hour or two for a bot to open PR automatically.
 - Manually initiate a PR from the repository fork
+
 The first two options are preferred. Merging this PR will trigger a build of updated packages on conda-forge.
 
 Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
