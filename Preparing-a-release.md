@@ -83,9 +83,9 @@ git push upstream stable
 
 So far so good.
 
-Trigger the build of OSX and windows wheels by updating the version in the master branch of the https://github.com/ales-erjavec/orange3-wheels repository. The build files will appear as artifacts of the GitHub build.
+Trigger wheels build by updating the version in the master branch of the https://github.com/ales-erjavec/orange3-wheels repository. The build files will appear as artefacts of the GitHub build.
 
-Download the OSX and windows wheels (6 files) to dist dir inside your repository. Add a source distribution by running the following in a clean working directory (also make sure setuptools-git is not installed)
+Download wheels (23 files) to dist dir inside your repository. Add a source distribution by running the following in a clean working directory (also make sure setuptools-git is not installed)
 
 ```
 python setup.py sdist
@@ -97,12 +97,11 @@ And upload the file to pypi using [twine](https://pypi.python.org/pypi/twine)
 twine upload dist/Orange3-3.4.4*
 ```
 
-Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock) which bumps orange version and hash in recipes/meta.yml file. You can download the archive and get its hash with
-```
-wget https://github.com/biolab/orange3/archive/3.8.0.tar.gz
-openssl sha256 3.8.0.tar.gz
-```
-Merging this PR will trigger a build of updated packages on conda-forge.
+Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock), which bumps the orange version and hash in the recipes/meta.yml file. You can create a pull request:
+- Open an issue with `@conda-forge-admin, update version` in the title section
+- Wait an hour or two for a bot to open PR automatically.
+- Manually initiate a PR from the repository fork
+The first two options are preferred. Merging this PR will trigger a build of updated packages on conda-forge.
 
 Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
 
