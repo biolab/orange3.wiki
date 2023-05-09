@@ -114,12 +114,12 @@ To sign the OSX installer, run `scripts/macos/sign-dmg.sh <path to installer>` (
 
 To sign windows installer, run (in PowerShell) something like
 ```
-& "C:\Program Files (x86)\Windows Kits\8.0\bin\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.digicert.com Orange3-3.8.0-*
+& "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.digicert.com Orange3-3.8.0-*
 ```
-on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, @primozgodec, and @lanzagar have the UL FRI certificate, it is also installed on the x-lbi VM).
+on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, @primozgodec, and @lanzagar have the UL FRI certificate; it is also installed on the x-lbi VM).
 
-When installers are built and signed, they need to be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. Then, log into `ssh.download.biolab.si` and edit `/srv/version/orange.txt` and set the current version. Verify that https://orange.biolab.si/version/ now returns the new version.
+When installers are built and signed, they must be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. Then, log into `ssh.download.biolab.si` and edit `/srv/version/orange.txt` and set the current version. Verify that https://orange.biolab.si/version/ now returns the new version.
 
-To update installers on the website make a pull request to https://github.com/biolab/orange-hugo where you change the Orange version in config.toml.
+To update installers on the website, make a pull request to https://github.com/biolab/orange-hugo, where you change the Orange version in config.toml.
 
-Open an issue at AnacondaRecipes repository https://github.com/AnacondaRecipes/orange3-feedstock/pulls where you tell maintainers that new version of Orange is available and is already at conda-forge (you do not need to do any changes since they take the recipe from conda-forge - just let them know). They will then update a version of orange at Anaconda (default) channel. It will also make a new version available at Anaconda navigator.
+Open an issue at AnacondaRecipes repository https://github.com/AnacondaRecipes/orange3-feedstock/pulls where you tell maintainers that the new version of Orange is available and is already at conda-forge (you do not need to do any changes since they take the recipe from conda-forge - just let them know). They will then update a version of orange at Anaconda (default) channel. It will also make a new version available at Anaconda Navigator.
