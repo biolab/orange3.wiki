@@ -15,7 +15,9 @@ Documentation for Orange widgets is located in `/doc/visual-programming/source`.
 
 2. Images:
 
-   - Each widget has to contain a screenshot of the widget on its own and a screenshot of a typical workflow. On OSX make sure to turn off window shadows! Turn them off by adding `self.setWindowFlags(Qt.NoDropShadowWindowHint)` in `Orange/canvas/applications/canvasmain.py` (L153, after QMainWindow) and in `Orange/widgets/widget.py` (L205, after QDialog). Line numbers may change.
+   - Each widget has to contain a screenshot of the widget on its own and a screenshot of a typical workflow. On macOs make sure to turn off window shadows! Add `self.setWindowFlags(Qt.NoDropShadowWindowHint)` in
+       - orange-canvas-core, in `orangecanvas/application/canvasmain.py`, in `CanvasMainWindow.__init__`, after the call of inherited constructor (around L138, and in
+       - orange-widget-base, in `orangewidget/widget.py`, in `OWBaseWidget.__new__`, after calls of inherited constructors (around L318).
    - To mark widget sections with numbers, run `python stamper.py` from [orange-tools](https://github.com/biolab/orange-tools) repo.
    - To create a screenshot of the workflow, set you background to a loud, ugly color. Take a screenshot. Then run `python trim.py Screenshot-with-ugly-background.png` from [orange-tools](https://github.com/biolab/orange-tools) repo. This will replace the ugly color with transparent.
    - Index images. Every image is indexed to save space. In GIMP, go to Image - Mode - Indexed and index the image. Then save it with File - Export As... For batch indexing use the [script](https://github.com/biolab/orange-tools/blob/master/tools/convert-to-indexed.sh) from orange-tools.
