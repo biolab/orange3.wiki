@@ -81,21 +81,11 @@ Branch `stable` is also pushed manually to github.
 git push upstream stable
 ```
 
-So far so good.
+#### Build wheels and publish to PyPI
 
-Trigger wheels build by updating the version in the master branch of the https://github.com/ales-erjavec/orange3-wheels repository. The build files will appear as artefacts of the GitHub build.
+Make a GitHub [Release](https://github.com/biolab/orange3/releases) from the tag with the name `Release <version>`. It triggers the [wheel-building GitHub actions](https://github.com/biolab/orange3/actions/workflows/build-wheels.yaml), which builds wheels (takes cca 20 min) and publishes them to PyPI.
 
-Download wheels (23 files) to dist dir inside your repository. Add a source distribution by running the following in a clean working directory (also make sure setuptools-git is not installed)
-
-```
-python setup.py sdist
-```
-
-And upload the file to pypi using [twine](https://pypi.python.org/pypi/twine)
-
-```
-twine upload dist/Orange3-3.4.4*
-```
+#### Update version at conda-forge
 
 Create a pull request on [orange3-feedstock](https://github.com/conda-forge/orange3-feedstock), which bumps the orange version and hash in the recipes/meta.yml file. You can create a pull request:
 - Open an issue with `@conda-forge-admin, update version` in the title section
@@ -104,7 +94,7 @@ Create a pull request on [orange3-feedstock](https://github.com/conda-forge/oran
 
 The first two options are preferred. Merging this PR will trigger a build of updated packages on conda-forge.
 
-Every once in a while, you might consider publishing the [release on GitHub](https://github.com/biolab/orange3/releases/).
+#### Build installers
 
 The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally remove `1` beside `BUILD_LOCAL` flag in .travis.yml/appveyor.yml.
 
