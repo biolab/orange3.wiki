@@ -27,13 +27,25 @@ pip install https://github.com/biolab/orange3/archive/refs/heads/dask.zip
 
 The above command assumes a properly set development environment with accessible compilers and library headers (the requirements are the same as for compiling Orange from the master branch). Initializing the environment is OS and distribution-specific.
 
-The above installation command installs all dependencies but PyQt. To install PyQt5, use:
+The above installation command installs all dependencies but PyQt. To install PyQt5, use (in the activated conda environment):
 
 ```
 pip install PyQt5>=5.12,!=5.15.1 PyQtWebEngine>=5.12
 ```
 
-Alternatively, for PyQt6 (:
+Or, alternatively, for PyQt6 (required on ARM Macs without Rosetta):
 
 ```
+pip install PyQt6
+```
+
+Optionally, to install 
+
+#### Execution
+
+To run installed experimental Orange version, try:
+
+```
+conda activate orange3-dask
+python -m Orange.canvas
 ```
