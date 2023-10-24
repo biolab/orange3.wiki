@@ -2,7 +2,7 @@ Orange has an experimental branch `dask` which includes a subset of widgets that
 
 This is very experimental.
 
-### Installation from packages
+### Binary packages
 
 We built installer packages for Windows and MacOS. The packages include `dask` branches of `orange3` and add-ons `orange-spectroscopy` and `orange3-survival-analysis`.
 
