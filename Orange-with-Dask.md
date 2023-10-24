@@ -53,7 +53,7 @@ pip install PyQt6
 
 In the activated environment:
 - For Spectroscopy, run `pip install https://github.com/Quasars/orange-spectroscopy/archive/refs/heads/dask.zip`
-- For Survival Analysis, run `pip install https://github.com/biolab/orange3-survival-analysis/archive/refs/heads/dask.zip`
+- For Survival Analysis, run `pip install git+https://github.com/biolab/orange3-survival-analysis.git@dask#egg=orange3-survival-analysis`
 
 #### Running Orange
 
