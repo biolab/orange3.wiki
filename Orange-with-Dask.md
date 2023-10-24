@@ -6,9 +6,34 @@ This is very experimental.
 
 We built installer packages for Windows and MacOS. The packages include `dask` branches of `orange3` and add-ons `orange-spectroscopy` and `orange3-survival-analysis.
 
-Note that these are not signed, so please use proper procedure (see instructions for Windows and MacOS). 
+Download here: [https://download.biolab.si/download/files/dask](https://download.biolab.si/download/files/dask)
+
+Note that these packages are not signed. To open the application on MacOS you'll need, after moving the app to appropriate location, Control+click the app and then click "Open" in the its context menu ([more info](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)). 
 
 ### Installation from source
 
-First, create a new python environment.
+First, create a new python environment. With conda, you can use:
 
+```
+conda create python=3.10 --yes --name orange3-dask
+conda activate orange3-dask
+```
+
+Then, in the activated environment, install Orange from the Dask branch:
+
+```
+pip install https://github.com/biolab/orange3/archive/refs/heads/dask.zip
+```
+
+The above command assumes a properly set development environment with accessible compilers and library headers (the requirements are the same as for compiling Orange from the master branch). Initializing the environment is OS and distribution-specific.
+
+The above installation command installs all dependencies but PyQt. To install PyQt5, use:
+
+```
+pip install PyQt5>=5.12,!=5.15.1 PyQtWebEngine>=5.12
+```
+
+Alternatively, for PyQt6 (:
+
+```
+```
