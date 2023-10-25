@@ -8,7 +8,9 @@ We built installer packages for Windows and MacOS. The packages include `dask` b
 
 Download here: [https://download.biolab.si/download/files/dask](https://download.biolab.si/download/files/dask)
 
-Note that these packages are not signed. To open the application on MacOS you'll need, after moving the app to appropriate location, Control+click the app and then click "Open" in the its context menu ([more info](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)). 
+Note that these packages are not signed. To open the application on **MacOS** you'll need, after moving the app to appropriate location, Control+click the app and then click "Open" in its context menu ([more info](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)). **Windows** will likely complain that the package is unsigned; please click "more info" and then you'll be able to continue.
+
+**Windows** used you will also have to install [Microsoft Visual C++ Redistributable (click for download)](https://aka.ms/vs/17/release/vc_redist.x86.exe).
 
 ### Installation from source
 
