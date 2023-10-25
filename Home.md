@@ -16,6 +16,8 @@ Welcome to the orange3 wiki!
 
 [Installation of SQL extensions](https://github.com/biolab/orange3/wiki/Installation-of-SQL-extensions)
 
+***
+[Orange for big data prototype](https://github.com/biolab/orange3/wiki/Orange-with-Dask)
 
 ## Development Guides
 
