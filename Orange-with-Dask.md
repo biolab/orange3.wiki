@@ -1,4 +1,4 @@
-Orange has an experimental branch `dask` which includes a subset of widgets that support on-disk data. That means that data can be really big, even bigger than your RAM.
+Orange has an experimental branch, `dask`, which includes a subset of widgets that support on-disk data. That means that data can be really big, even bigger than your RAM.
 
 This is very experimental.
 
@@ -8,26 +8,28 @@ We built installer packages for Windows and MacOS. The packages include `dask` b
 
 Download here: [https://download.biolab.si/download/files/dask](https://download.biolab.si/download/files/dask)
 
-Note that these packages are not signed. To open the application on **MacOS** you'll need, after moving the app to appropriate location, Control+click the app and then click "Open" in its context menu ([more info](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)). **Windows** will likely complain that the package is unsigned; please click "more info" and then you'll be able to continue.
+Note that these packages are not signed. To open the application on **MacOS** you'll need, after moving the app to appropriate location, Control+click the app and then click "Open" in its context menu ([more info](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)). **Windows** will likely complain that the package is unsigned; please click "More info" and then you'll be able to continue.
 
-**Windows** used you will also have to install [Microsoft Visual C++ Redistributable (click for download)](https://aka.ms/vs/17/release/vc_redist.x86.exe).
+**Windows** users will also have to install [Microsoft Visual C++ Redistributable)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
 
 ### Installation from source
 
 #### Set up the system
 
-The above command assumes a properly set development environment with accessible compilers and library headers (the requirements are the same as for compiling Orange from the master branch). Initializing the environment is OS and distribution-specific. Browse this github repository for more info.
+The above command assumes a properly set development environment with accessible compilers and library headers (the requirements are the same as for compiling Orange from the master branch). Initializing the environment is OS and distribution-specific. Browse this GitHub repository for more info.
+
+**Windows** users will surely need to install [Microsoft Visual C++ Redistributable)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
 
 #### Create a virtual environment
 
-First, create a new python environment. With conda, you can use:
+First, create a new Python environment. With conda, you can use:
 
 ```
 conda create python=3.10 --yes --name orange3-dask
 conda activate orange3-dask
 ```
 
-Other ways of making python environments, such as `pyenv` and `virtualenv`, work too.
+Other ways of making Python environments, such as `pyenv` and `virtualenv`, work too.
 
 #### Install from the dask branch
 
@@ -45,7 +47,7 @@ The above installation command installs all dependencies but PyQt. To install Py
 pip install PyQt5>=5.12,!=5.15.1 PyQtWebEngine>=5.12
 ```
 
-Or, alternatively, for PyQt6 (required on ARM Macs without Rosetta):
+Alternatively, for PyQt6 (required on ARM Macs without Rosetta):
 
 ```
 pip install PyQt6
@@ -59,7 +61,7 @@ In the activated environment:
 
 #### Running Orange
 
-To run installed experimental Orange version, try:
+To run the installed experimental Orange version, try:
 
 ```
 conda activate orange3-dask  # activate the environment
