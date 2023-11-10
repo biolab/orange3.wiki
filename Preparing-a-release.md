@@ -70,7 +70,7 @@ Push changes to master.
 git push upstream master --tags
 ```
 
-After a successful push, update stable branch to the newly-released version.
+After a successful push, update the stable branch to the newly-released version.
 ```
 git checkout stable
 git merge 3.4.4
@@ -96,20 +96,27 @@ The first two options are preferred. Merging this PR will trigger a build of upd
 
 #### Build installers
 
-The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD in .travis.yml/appveyor.yml to e.g. 3.8.0, commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally remove `1` beside `BUILD_LOCAL` flag in .travis.yml/appveyor.yml.
+The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD to e.g. 3.8.0 in all workflows in `.github/workflows` directory and in `.cirrus.yml` file. Commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally remove `1` beside `BUILD_LOCAL` flag in .travis.yml/appveyor.yml.
 
-Built installers are kept as build artefacts on appveyor/azure. For windows installers, click the little green checkbox in commits page on GitHub to get to the appveyor page for the build, then select a job (e.g. "Environment: ...") and select the right-most-tab (Artifacts). Installers for macOS are in Github Actions build log under `1 artifact produced`.
+Built installers are kept as build artefacts:
+- GitHub Actions: click green check beside commit > Details > Summary. You will find Artefacts at the bottom of the page.
+- Cirrus: click green check beside commit > Details > View more details on Cirrus CI. Search for the Artefacts section.
 
-To sign the OSX installer, run `scripts/macos/sign-dmg.sh <path to installer>` (the script is in the orange3-installers repository) on a mac with appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @astaric have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
+You need to gather five installers:
+- TBA
 
-To sign windows installer, run (in PowerShell) something like
+#### Sign MacOS installers
+
+To sign the MacOS installer, run `scripts/macos/sign-dmg.sh <path to installer>` (the script is in the orange3-installers repository) on a Mac with the appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @markotoplak have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
+
+#### Sign Windows installers
+
+To sign the Windows installer, run (in PowerShell) something like
 ```
 & "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.digicert.com Orange3-3.8.0-*
 ```
-on a computer with the appropriate certificate installed (I use x-lbi VM for this). (At the time of writing this, @astaric, @jakakokosar, @primozgodec, and @lanzagar have the UL FRI certificate; it is also installed on the x-lbi VM).
+on a computer with the appropriate certificate installed (I use x-lbi VM for this). (When writing this, @markotoplak, @jakakokosar, @primozgodec, and @lanzagar have the UL FRI certificate; it is also installed on the x-lbi VM).
 
 When installers are built and signed, they must be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. Then, log into `ssh.download.biolab.si` and edit `/srv/version/orange.txt` and set the current version. Verify that https://orange.biolab.si/version/ now returns the new version.
 
 To update installers on the website, make a pull request to https://github.com/biolab/orange-hugo, where you change the Orange version in config.toml.
-
-Open an issue at AnacondaRecipes repository https://github.com/AnacondaRecipes/orange3-feedstock/pulls where you tell maintainers that the new version of Orange is available and is already at conda-forge (you do not need to do any changes since they take the recipe from conda-forge - just let them know). They will then update a version of orange at Anaconda (default) channel. It will also make a new version available at Anaconda Navigator.
