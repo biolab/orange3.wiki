@@ -96,14 +96,18 @@ The first two options are preferred. Merging this PR will trigger a build of upd
 
 #### Build installers
 
-The last and probably the most complicated step is building the installers for windows/macos. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD to e.g. 3.8.0 in all workflows in `.github/workflows` directory and in `.cirrus.yml` file. Commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally remove `1` beside `BUILD_LOCAL` flag in .travis.yml/appveyor.yml.
+The last and most complicated step is building the installers for Windows/macOS. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers, where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD to, e.g. 3.8.0 in all workflows in the `.github/workflows` directory and in the `.cirrus.yml` file. Commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally, remove `1` beside the `BUILD_LOCAL` flag in workflows.
 
 Built installers are kept as build artefacts:
 - GitHub Actions: click green check beside commit > Details > Summary. You will find Artefacts at the bottom of the page.
 - Cirrus: click green check beside commit > Details > View more details on Cirrus CI. Search for the Artefacts section.
 
 You need to gather five installers:
-- TBA
+- Orange3-3.36.2-Python39-win_amd64.exe
+- Orange3-3.36.2-x86_64.exe
+- Orange.zip (portable installer)
+- Orange3-3.36.2-Python3.9.12-arm64.dmg
+- Orange3-3.36.2-Python3.9.12.dmg
 
 #### Sign MacOS installers
 
