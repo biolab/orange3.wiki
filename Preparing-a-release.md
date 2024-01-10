@@ -125,4 +125,4 @@ on a computer with the appropriate certificate installed (I use x-lbi VM for thi
 
 When installers are built and signed, they must be uploaded to biolab@ssh.download.biolab.si and put into dir /srv/download/. Then, log into `ssh.download.biolab.si` and edit `/srv/version/orange.txt` and set the current version. Verify that https://orange.biolab.si/version/ now returns the new version.
 
-To update installers on the website, make a pull request to https://github.com/biolab/orange-web2, where you change the Orange version in [config.json](https://github.com/biolab/orange-web2/pull/83/files#diff-587cb980af76fdc7e52369fd0b9d926dff266976b6f8ac631e358fecc49ff8cf).
+To update installers on the website, make a pull request to https://github.com/biolab/orange-web2, where you change the Orange version in [config.json](https://github.com/biolab/orange-web2/blob/main/config.json).
