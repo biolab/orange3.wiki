@@ -117,9 +117,9 @@ To sign the MacOS installer, run `scripts/macos/sign-dmg.sh <path to installer>`
 
 To sign the Windows installer, run (in PowerShell) something like
 ```Sign MacOS installers
-& "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe" sign /fd SHA256 /t http://timestamp.digicert.com Orange3-3.8.0-*
+& "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe" sign /fd SHA256 /n "Univerza" /t http://timestamp.digicert.com Orange3-3.8.0-*
 ```
-on a computer with YubiKey containing the certificate installed (When writing this, @markotoplak has it).
+on a computer with YubiKey containing the certificate (When writing this, @markotoplak has it; he also knows the PIN).
 
 #### Publish installers
 
