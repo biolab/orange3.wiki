@@ -1,4 +1,21 @@
-## If making release for the first time
+## Automated release
+
+These instructions are for add-ons that support automated release via GH Action (currently Orange3-Network and Orange3-explain). For others check the instructions below.
+
+1. Change a version in a `setup.py`
+
+2. Make a new tag on the GitHub:
+
+       git add setup.py
+       git commit -m "Release <release number>"
+       git push <upstream> master
+       git tag <release number>
+       git push <upstream> --tags
+
+3. Make a release on GitHub, and after a while, check if wheels are built and uploaded to PyPI, 
+
+
+## If making a release for the first time
 
 1. Make a PyPI and PyPI Test account if you do not have them yet and ask an administrator for permission to upload on PyPI.
 
