@@ -2,43 +2,40 @@
 
 Requirements:
 
-- Have Developer ID cerfiticate in you keychain
-- Have xcode installed (only command line tools are not enough)
-- Find *Orange apple ID* and *APP-SPECIFIC-PASSWORD* in our 1Password manager. 
+- Have a Developer ID certificate in your keychain
+- Have Xcode installed (only command line tools are not enough)
+- Find *Orange apple ID* and *APP-SPECIFIC-PASSWORD* in our 1Password manager. And *TEAM-ID* in the developer account under Membership details.
 
 Run:
 ```
-xcrun altool -t osx -f </Path/to/orange.dmg> --primary-bundle-id "si.biolab.orange" --notarize-app --username <Orange apple ID> --password <APP-SPECIFIC-PASSWORD>
+xcrun notarytool submit --apple-id "<Orange apple ID>" --password "<APP-SPECIFIC-PASSWORD>" --team-id "<TEAM-ID>" </Path/to/orange.dmg>
 ```
 
 Output example
 ```
-No errors uploading '<Path to dmg>'.
-RequestUUID = <RequestUUID>
+...
+Successfully uploaded file.
+id: 7a5a575b-fe56-48bc-a0e2-f66f49428f74
+...
 ```
 
-This will upload .dmg and return RequestUUID which you can use to request the status of notarization process.
+This will upload .dmg and return ID, which you can use to request the status of the notarization process.
 ```
-xcrun altool --notarization-info <RequestUUID> -u <Orange apple ID> --password <APP-SPECIFIC-PASSWORD>
+xcrun notarytool info --apple-id "<Orange apple ID>" --password "<APP-SPECIFIC-PASSWORD>" --team-id "<TEAM-ID>" <ID>
 ```
  
 Output example
 ```
-Date: 2020-01-03 12:22:28 +0000
-Hash: *********
-RequestUUID: <RequestUUID>
-Status: in progress
+Successfully received submission info
+  createdDate: 2024-04-05T17:14:37.902Z
+  id: <ID>
+  name: <dmg-name>
+  status: In Progress
 ```
 
-This can take a couple of minutes. When the process is finished and everything is OK you will see a status change.
+This can take a couple of minutes. When the process is finished and everything is OK, you will see a status change to "success".
 
-```
-Status: success
-Status Code: 0
-Status Message: Package Approved
-```
-
-Also, if notarization steps were successful we should get a mail from Apple:
+Also, if the notarization steps were successful, we should get an email from Apple:
 ```
 Dear Orange,
 
@@ -60,4 +57,4 @@ Finally, we have to staple the .dmg at the end of the log produced by this, you 
 xcrun stapler staple -v  </Path/to/orange.dmg>
 ```
 
-And thats it. 
+And that's it. 
