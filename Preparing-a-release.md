@@ -94,6 +94,11 @@ Create a pull request on [orange3-feedstock](https://github.com/conda-forge/oran
 
 The first two options are preferred. Merging this PR will trigger a build of updated packages on conda-forge.
 
+#### Update Wikipedia Page
+
+Update the version Wikipedia, **supposedly [here](https://www.wikidata.org/wiki/Q3355041)**. (Remove "supposedly" if this works.)
+
+
 #### Build installers
 
 The last and most complicated step is building the installers for Windows/macOS. Recipes for building both are available at https://github.com/ales-erjavec/orange3-installers, where a separate branch is created for each release (i.e. releases/3.8.0). On the new branch, change BUILD_COMMIT from HEAD/FETCH_HEAD to, e.g. 3.8.0 in all workflows in the `.github/workflows` directory and in the `.cirrus.yml` file. Commit the changes and push. If packages are already available at conda-forge, and you do not want to build the package locally, remove `1` beside the `BUILD_LOCAL` flag in workflows.
