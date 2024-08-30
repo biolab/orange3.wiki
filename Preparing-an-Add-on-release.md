@@ -11,7 +11,7 @@ Addons support automated release via Release workflow. The release is made in th
    git push <upstream> master --tags
    ```
 
-3. Make a release on GitHub, which triggers the release workflow. Remember to generate a changelog while making the release. You can follow the status of the workflow run under the Actions tab. After a while, check if the wheel(s) and source are on PyPI. 
+3. Make a release on GitHub, which triggers the release workflow. Go to Release on the right side of the main page, select Draft a new release. Remember to generate a changelog while making the release by pushing the button Generate release notes. You can follow the status of the workflow run under the Actions tab. After a while, check if the wheel(s) and source are on PyPI. 
 
 Publishing a new release on PyPI will trigger the conda-forge bot to open a Pull Request on appropriate conda-forge/orange3-<addon-nam>-feedstock (it is opened automatically in a few hours). Check the PR and updated requirements and merge them. 
 
