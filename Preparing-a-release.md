@@ -83,7 +83,7 @@ git push upstream stable
 
 #### Build wheels and publish to PyPI
 
-Make a GitHub [Release](https://github.com/biolab/orange3/releases) from the tag with the name `Release <version>`. It triggers the [wheel-building GitHub actions](https://github.com/biolab/orange3/actions/workflows/build-wheels.yaml), which builds wheels (takes cca 20 min) and publishes them to PyPI.
+Make a GitHub [Release](https://github.com/biolab/orange3/releases) from the tag with the name `<version>`. It triggers the [wheel-building GitHub actions](https://github.com/biolab/orange3/actions/workflows/build-wheels.yaml), which builds wheels (takes cca 20 min) and publishes them to PyPI.
 
 #### Update version at conda-forge
 
