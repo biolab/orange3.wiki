@@ -27,8 +27,8 @@ Documentation for Orange widgets is located in `/doc/visual-programming/source`.
 
 4. Hints:
 
-   - When referring to another Orange widget, you can use ``:doc:`Widget <../widget-doc-file>` ``.
-   - If images get too big (e.g. on retina screens), you can scale them: `{{% figure src="my-image.png" width="70%" height="70%"%}}`
+   - When referring to another Orange widget, you can use `[File](../data/file.md)`.
+   - If images get too big (e.g. on retina screens), you can scale them: `<img src="img_girl.jpg" alt="Girl in a jacket" style="max-width: 500px; width: auto"/>`
 
 # Generating widget.json
 
