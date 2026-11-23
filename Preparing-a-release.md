@@ -116,7 +116,7 @@ You need to gather five installers:
 
 #### Sign MacOS installers
 
-To sign the MacOS installer, run `scripts/macos/sign-dmg.sh <path to installer>` (the script is in the orange3-installers repository) on a Mac with the appropriate developer certificate installed (At the time of writing this, @ales-erjavec, @jakakokosar, @primozgodec, and @markotoplak have the UL FRI certificate). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
+To sign the MacOS installer, run `scripts/macos/sign-dmg.sh <path to installer>` (the script is in the orange3-installers repository) on a Mac with the appropriate developer certificate installed (Now, @markotoplak has the UL FRI). Then, [notarize it according to the workflow here](https://github.com/biolab/orange3/wiki/OSX:-Binary-Notarization-Workflow).
 
 #### Sign Windows installers
 
